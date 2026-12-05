@@ -43,7 +43,7 @@ export function Footer() {
             <div className="max-w-sm">
               <div className="flex items-center gap-3">
                 <img
-                  src="/images/app_logo.png"
+                  src="/images/app_logo.png?v=2"
                   alt="Bunkkerrs logo"
                   className="h-10 w-10 rounded-[12px] object-cover"
                 />

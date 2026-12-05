@@ -199,7 +199,7 @@ export function HeroSection(_props: HeroSectionProps) {
               {/* Floating Editorial Annotations */}
               <div className="glass-surface app-nav-shadow absolute -left-2 top-6 z-30 hidden items-center gap-2 rounded-full px-3 py-1.5 text-xs font-extrabold text-[#24143F] -rotate-3 sm:flex">
                 <img
-                  src="/images/app_logo.png"
+                  src="/images/app_logo.png?v=2"
                   alt=""
                   className="h-5 w-5 rounded-md object-cover"
                 />

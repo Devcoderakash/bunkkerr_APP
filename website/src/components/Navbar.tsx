@@ -9,6 +9,7 @@ interface NavbarProps {
 export function Navbar(_props: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState('home');
+  const [logoFailed, setLogoFailed] = useState(false);
 
   useEffect(() => {
     const sections = NAV_LINKS.map((item) => document.getElementById(item.id)).filter(
@@ -50,11 +51,18 @@ export function Navbar(_props: NavbarProps) {
             href="#home"
             className="flex shrink-0 items-center gap-2.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6842F5]"
           >
-            <img
-              src="/images/app_logo.png"
-              alt="Bunkkerrs logo"
-              className="h-9 w-9 rounded-[11px] object-cover ring-1 ring-white/80 shadow-md shadow-[#6842F5]/25"
-            />
+            {logoFailed ? (
+              <span className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#28165A] via-[#6842F5] to-[#EC4899] font-[Space_Grotesk,Poppins] text-base font-extrabold text-white ring-1 ring-white/80 shadow-md shadow-[#6842F5]/25">
+                b✦
+              </span>
+            ) : (
+              <img
+                src="/images/app_logo.png?v=2"
+                alt="Bunkkerrs logo"
+                onError={() => setLogoFailed(true)}
+                className="h-9 w-9 rounded-[11px] object-cover ring-1 ring-white/80 shadow-md shadow-[#6842F5]/25"
+              />
+            )}
             <span className="font-[Space_Grotesk,Poppins] text-lg font-extrabold tracking-tight text-[#24143F] sm:text-xl">
               bunkkerrs
             </span>

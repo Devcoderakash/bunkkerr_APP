@@ -44,7 +44,7 @@ export function DownloadCtaSection({
           >
             <div className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-[#0D0820]/55 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#FFE58F] backdrop-blur-md">
               <img
-                src="/images/app_logo.png"
+                src="/images/app_logo.png?v=2"
                 alt=""
                 className="h-5 w-5 rounded-md object-cover"
               />

@@ -44,7 +44,7 @@ function GlassBottomDock({
   ] as const;
 
   return (
-    <div className="glass-dark-dock mx-2 mb-2 flex items-center justify-between rounded-full px-1.5 py-1.5 shadow-lg">
+    <div className="glass-dark-dock mx-2.5 mb-2 flex items-center justify-between rounded-full px-1.5 py-1 shadow-lg">
       {items.map((item) => {
         const Icon = item.icon;
         const isOn = item.id === active;
@@ -54,15 +54,15 @@ function GlassBottomDock({
             className="flex flex-1 flex-col items-center gap-0.5 py-0.5"
           >
             <span
-              className={`flex h-5.5 w-6.5 items-center justify-center rounded-full ${
-                isOn ? 'bg-white text-[#14112B] shadow-sm' : 'text-white/70'
+              className={`flex h-5 w-7 items-center justify-center rounded-full ${
+                isOn ? 'bg-white text-[#14112B] shadow-sm' : 'text-white/80'
               }`}
             >
               <Icon className="h-2.5 w-2.5" />
             </span>
             <span
               className={`text-[6.5px] font-semibold ${
-                isOn ? 'text-white' : 'text-white/65'
+                isOn ? 'text-white' : 'text-white/75'
               }`}
             >
               {item.label}
@@ -149,7 +149,7 @@ export function LivePhonePreview({
                 <div className="relative rounded-[24px] border border-white/25 bg-gradient-to-br from-white/16 to-white/6 p-2 shadow-2xl backdrop-blur-md">
                   <div className="pointer-events-none absolute inset-x-3 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/75 to-transparent" />
                   <img
-                    src="/images/app_logo.png"
+                    src="/images/app_logo.png?v=2"
                     alt="Bunkkerrs Gen-Z Liquid Glass Logo"
                     className="h-20 w-20 rounded-[18px] object-cover shadow-inner"
                   />
@@ -203,8 +203,8 @@ export function LivePhonePreview({
           <span className="text-[8px] font-semibold text-[#5D577A]">5G • 94%</span>
         </div>
 
-        {/* Full-Height Body (edge-to-edge density matching Flutter app) */}
-        <div className="relative z-10 flex flex-1 flex-col justify-between gap-1.5 overflow-hidden px-3 py-1.5">
+        {/* Balanced App Body */}
+        <div className="relative z-10 flex flex-1 flex-col justify-start gap-2 overflow-hidden px-3 py-2">
           {screen === 'home' && (
             <>
               {/* Header + WeekStrip */}
@@ -650,18 +650,18 @@ export function LivePhonePreview({
                   { emoji: '👾', name: 'Dev', handle: '@dev_ml', note: 'Hackathon team?', tone: 'bento-lavender' },
                 ].map((m) => (
                   <div key={m.handle} className={`${m.tone} rounded-[14px] p-1.5 text-center`}>
-                    <div className="mx-auto flex h-7 w-7 items-center justify-center rounded-xl bg-white text-xs shadow-xs">
+                    <div className="mx-auto flex h-6 w-6 items-center justify-center rounded-xl bg-white text-[11px] shadow-xs">
                       {m.emoji}
                     </div>
-                    <p className="mt-0.5 flex items-center justify-center gap-0.5 text-[8.5px] font-extrabold">
+                    <p className="mt-0.5 flex items-center justify-center gap-0.5 text-[8px] font-extrabold">
                       {m.name} <BadgeCheck className="h-2.5 w-2.5 text-[#6842F5]" />
                     </p>
-                    <p className="text-[6.5px] font-semibold text-[#6842F5]">
+                    <p className="text-[6.2px] font-semibold text-[#6842F5]">
                       {m.handle}
                     </p>
-                    <p className="truncate text-[6.5px] text-[#5D577A]">{m.note}</p>
-                    <span className="mt-1 block rounded-full bg-[#14112B] py-0.5 text-[6.5px] font-bold text-white">
-                      Send buddy request
+                    <p className="truncate text-[6.2px] text-[#5D577A]">{m.note}</p>
+                    <span className="mt-1 block rounded-full bg-[#14112B] py-0.5 text-[6px] font-bold text-white">
+                      Connect
                     </span>
                   </div>
                 ))}

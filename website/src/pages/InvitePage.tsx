@@ -31,7 +31,7 @@ export function InvitePage({ onComingSoonClick }: InvitePageProps) {
         <section className="liquid-prism-card relative overflow-hidden rounded-[2rem] border border-[#D9D0FF] p-7 shadow-xl sm:p-10">
           <div className="flex flex-wrap items-center gap-3">
             <img
-              src="/images/app_logo.png"
+              src="/images/app_logo.png?v=2"
               alt="Bunkkerrs logo"
               className="h-11 w-11 rounded-[14px] object-cover ring-1 ring-white/80 shadow-md shadow-[#6842F5]/20"
             />

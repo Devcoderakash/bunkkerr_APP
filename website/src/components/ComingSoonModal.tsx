@@ -42,7 +42,7 @@ export function ComingSoonModal({ open, onClose }: ComingSoonModalProps) {
 
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] border border-white/80 bg-[#0D0820] p-1.5 shadow-lg shadow-[#6842F5]/25">
           <img
-            src="/images/app_logo.png"
+            src="/images/app_logo.png?v=2"
             alt="Bunkkerrs app logo"
             className="h-full w-full rounded-[14px] object-cover"
           />

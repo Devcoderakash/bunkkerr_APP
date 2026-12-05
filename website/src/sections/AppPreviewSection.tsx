@@ -89,12 +89,12 @@ export function AppPreviewSection() {
           </div>
         </div>
 
-        {/* Interactive Screen Switcher + Live Caption */}
-        <div className="mt-6 flex flex-col gap-3.5 sm:mt-8 lg:flex-row lg:items-center lg:justify-between">
+        {/* Interactive Screen Switcher (all tabs visible on desktop, scrollable on mobile) */}
+        <div className="mt-7 flex flex-col items-center gap-4 sm:mt-8">
           <div
             role="tablist"
             aria-label="Bunkkerrs app screens"
-            className="no-scrollbar inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-white/10 p-1.5 sm:gap-1.5"
+            className="no-scrollbar flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-white/12 bg-white/8 p-1.5 backdrop-blur-md md:flex-wrap md:justify-center md:rounded-[28px]"
           >
             {APP_SCREENSHOTS.map((screen, index) => {
               const isActive = index === activeIndex;
@@ -105,28 +105,33 @@ export function AppPreviewSection() {
                   type="button"
                   aria-selected={isActive}
                   onClick={() => selectScreen(index)}
-                  className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold transition-all duration-200 sm:px-4 sm:text-sm ${
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all duration-200 sm:px-4 sm:py-2 sm:text-[13px] ${
                     isActive
-                      ? 'bg-[#FFE58F] text-[#24143F]'
-                      : 'text-[#D9D0FF] hover:bg-white/10 hover:text-white'
+                      ? 'bg-[#FFE58F] text-[#24143F] shadow-sm'
+                      : 'text-[#D9D0FF] hover:bg-white/12 hover:text-white'
                   }`}
                 >
-                  {screen.title}
+                  {screen.tabLabel}
                 </button>
               );
             })}
           </div>
 
-          <p className="text-sm font-medium text-[#D9D0FF] lg:max-w-md lg:text-right">
-            {activeScreen.caption}
-          </p>
+          <div className="max-w-2xl text-center">
+            <p className="font-[Space_Grotesk,Poppins] text-base font-bold text-white sm:text-lg">
+              {activeScreen.title}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-[#D9D0FF] sm:text-sm">
+              {activeScreen.caption}
+            </p>
+          </div>
         </div>
 
-        {/* Unboxed Horizontal Smartphone Gallery */}
+        {/* Uniform Aligned Smartphone Gallery */}
         <div
           ref={trackRef}
           onScroll={handleTrackScroll}
-          className="no-scrollbar mt-8 flex snap-x snap-mandatory items-start gap-5 overflow-x-auto px-[12vw] pb-6 pt-4 sm:mt-10 sm:gap-10 sm:px-0"
+          className="no-scrollbar mt-7 flex snap-x snap-mandatory items-stretch gap-5 overflow-x-auto px-[12vw] pb-6 pt-5 sm:mt-9 sm:gap-8 sm:px-2"
         >
           {APP_SCREENSHOTS.map((screen, index) => {
             const isActive = index === activeIndex;
@@ -134,23 +139,29 @@ export function AppPreviewSection() {
               <div
                 key={screen.id}
                 onClick={() => selectScreen(index)}
-                className={`w-[215px] shrink-0 snap-center cursor-pointer transition-all duration-300 sm:w-[275px] ${
+                className={`flex w-[228px] shrink-0 snap-center cursor-pointer flex-col items-center transition-all duration-300 sm:w-[258px] ${
                   isActive
-                    ? 'scale-[1.03] opacity-100'
-                    : 'scale-95 opacity-65 hover:opacity-90'
+                    ? '-translate-y-2 opacity-100'
+                    : 'opacity-80 hover:opacity-100'
                 }`}
               >
-                <LivePhonePreview
-                  screen={screen.id}
-                  className={`phone-elevation ${
-                    isActive ? 'ring-4 ring-[#FFE58F]/70' : ''
+                <div
+                  className={`w-full rounded-[38px] p-1 transition-all duration-300 ${
+                    isActive
+                      ? 'bg-gradient-to-b from-[#FFE58F]/85 via-[#A88BFF]/55 to-white/25 shadow-[0_24px_60px_-14px_rgba(255,229,143,0.32)]'
+                      : 'bg-transparent'
                   }`}
-                />
-                <div className="mt-5 text-center">
-                  <h3 className="font-[Poppins] text-base font-bold text-white">
-                    {screen.title}
+                >
+                  <LivePhonePreview
+                    screen={screen.id}
+                    className="phone-elevation max-w-full"
+                  />
+                </div>
+                <div className="mt-4 px-1 text-center">
+                  <h3 className="font-[Poppins] text-sm font-bold text-white sm:text-base">
+                    {screen.tabLabel}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#D9D0FF]">
+                  <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#D9D0FF]/90 sm:text-xs">
                     {screen.caption}
                   </p>
                 </div>

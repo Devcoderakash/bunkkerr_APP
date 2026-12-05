@@ -104,12 +104,10 @@ class _BlockedUsersScreenState extends State<BlockedUsersScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text(AppStrings.blockedUsersTitle),
-        backgroundColor: context.bgColor,
-        elevation: 0,
       ),
       body: SafeArea(
         child: ResponsiveCenter(
@@ -182,16 +180,9 @@ class _BlockedUsersScreenState extends State<BlockedUsersScreen> {
         final student = _blocked[index];
         final colors = student.planType.gradientColors;
 
-        return Container(
+        return GlassCard(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: BoxDecoration(
-            color: context.surfaceColor,
-            borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
-            border: Border.all(
-              color: context.borderColor.withValues(alpha: 0.7),
-            ),
-            boxShadow: context.adaptiveShadow,
-          ),
+          borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
           child: Row(
             children: [
               Semantics(

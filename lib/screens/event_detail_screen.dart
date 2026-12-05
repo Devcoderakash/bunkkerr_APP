@@ -192,8 +192,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         if (didPop) return;
         Navigator.of(context).pop(_event);
       },
-      child: Scaffold(
-        backgroundColor: context.bgColor,
+      child: LiquidScaffold(
         body: Column(
           children: [
             Expanded(

@@ -1,7 +1,9 @@
 import {
   ArrowUpRight,
   BadgeCheck,
+  Bell,
   Calendar,
+  Compass,
   Flame,
   Home,
   Lock,
@@ -9,9 +11,9 @@ import {
   Plus,
   Search,
   ShieldCheck,
-  Sparkles,
   ThumbsUp,
   User,
+  Users,
 } from 'lucide-react';
 import type { PreviewScreenId } from '../data/bunkkerrsData';
 
@@ -31,17 +33,18 @@ interface LivePhonePreviewProps {
 function GlassBottomDock({
   active,
 }: {
-  active: 'home' | 'events' | 'chats' | 'profile';
+  active: 'home' | 'plans' | 'events' | 'chats' | 'profile';
 }) {
   const items = [
     { id: 'home', icon: Home, label: 'Home' },
+    { id: 'plans', icon: Compass, label: 'Plans' },
     { id: 'events', icon: Calendar, label: 'Events' },
     { id: 'chats', icon: MessageCircle, label: 'Chats' },
     { id: 'profile', icon: User, label: 'Profile' },
   ] as const;
 
   return (
-    <div className="glass-dark-dock mx-2.5 mb-2 flex items-center justify-between rounded-full px-2 py-1.5 shadow-lg">
+    <div className="glass-dark-dock mx-2 mb-2 flex items-center justify-between rounded-full px-1.5 py-1.5 shadow-lg">
       {items.map((item) => {
         const Icon = item.icon;
         const isOn = item.id === active;
@@ -51,14 +54,14 @@ function GlassBottomDock({
             className="flex flex-1 flex-col items-center gap-0.5 py-0.5"
           >
             <span
-              className={`flex h-6 w-7 items-center justify-center rounded-full ${
+              className={`flex h-5.5 w-6.5 items-center justify-center rounded-full ${
                 isOn ? 'bg-white text-[#14112B] shadow-sm' : 'text-white/70'
               }`}
             >
-              <Icon className="h-3 w-3" />
+              <Icon className="h-2.5 w-2.5" />
             </span>
             <span
-              className={`text-[7.5px] font-semibold ${
+              className={`text-[6.5px] font-semibold ${
                 isOn ? 'text-white' : 'text-white/65'
               }`}
             >
@@ -92,7 +95,98 @@ export function LivePhonePreview({
       />
 
       {/* Screen Canvas */}
-      <div className="relative flex aspect-[9/19.2] w-full flex-col justify-between overflow-hidden rounded-[26px] bg-gradient-to-br from-[#FAF8FF] via-[#F2ECFF] to-[#FFF1E6] text-[#14112B]">
+      <div
+        className={`relative flex aspect-[9/19.2] w-full flex-col justify-between overflow-hidden rounded-[26px] ${
+          screen === 'splash'
+            ? 'bg-[#090617] text-white'
+            : 'bg-gradient-to-br from-[#FAF8FF] via-[#F2ECFF] to-[#FFF1E6] text-[#14112B]'
+        }`}
+      >
+        {screen === 'splash' ? (
+          <div className="obsidian-stage relative flex flex-1 flex-col justify-between overflow-hidden px-3.5 pt-2.5 pb-4 text-white">
+            {/* Orbital geometric wireframes framing the center stage */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-[43%] h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-[43%] h-60 w-60 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#A88BFF]/15"
+            />
+
+            {/* Status bar */}
+            <div className="relative z-10 flex items-center justify-between px-0.5 text-[9px] font-bold text-white/90">
+              <span>6:21</span>
+              <span className="text-[8px] font-semibold text-white/75">5G • 94%</span>
+            </div>
+
+            {/* Top frosted badge */}
+            <div className="relative z-10 flex justify-center pt-1.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/8 px-2.5 py-1 text-[6.8px] font-extrabold tracking-[0.14em] text-white/90 backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D8FF3E] shadow-[0_0_6px_#D8FF3E]" />
+                CAMPUS SOCIAL OS
+              </span>
+            </div>
+
+            {/* Smoked prism stage + floating stickers */}
+            <div className="relative z-10 flex flex-col items-center justify-center py-2">
+              <div className="relative flex items-center justify-center">
+                {/* Ambient glow behind logo prism */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute h-24 w-24 rounded-full bg-[#7C5CFF]/45 blur-xl"
+                />
+
+                {/* Tilted floating mood stickers */}
+                <span className="absolute -left-7 -top-2 z-20 -rotate-6 rounded-full border border-white/25 bg-[#1B1237]/90 px-2 py-0.5 text-[6.5px] font-extrabold text-white shadow-md backdrop-blur-md">
+                  🪩 free hour
+                </span>
+                <span className="absolute -right-7 -bottom-2 z-20 rotate-6 rounded-full border border-white/25 bg-[#1B1237]/90 px-2 py-0.5 text-[6.5px] font-extrabold text-white shadow-md backdrop-blur-md">
+                  ⚡ crews 3–6
+                </span>
+
+                {/* Smoked Liquid Glass pedestal holding the b✦ icon */}
+                <div className="relative rounded-[24px] border border-white/25 bg-gradient-to-br from-white/16 to-white/6 p-2 shadow-2xl backdrop-blur-md">
+                  <div className="pointer-events-none absolute inset-x-3 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/75 to-transparent" />
+                  <img
+                    src="/images/app_logo.png"
+                    alt="Bunkkerrs Gen-Z Liquid Glass Logo"
+                    className="h-20 w-20 rounded-[18px] object-cover shadow-inner"
+                  />
+                </div>
+              </div>
+
+              <p className="chrome-text-gradient mt-4 font-[Space_Grotesk,Poppins] text-[22px] font-extrabold leading-none tracking-[-0.04em]">
+                bunkkerrs
+              </p>
+              <p className="mt-1 text-[8px] font-semibold text-white/78">
+                Skip class. Not the people.
+              </p>
+
+              <div className="mt-2.5 flex flex-wrap justify-center gap-1">
+                {['Daily Drops', 'ID Verified', 'Safe Walk'].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-white/15 bg-white/8 px-1.5 py-0.5 text-[6px] font-bold text-white/80"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Shimmer loader + footer */}
+            <div className="relative z-10 flex flex-col items-center gap-1.5 px-4">
+              <div className="relative h-1 w-full overflow-hidden rounded-full bg-white/14">
+                <div className="splash-shimmer-fill h-full w-1/2 rounded-full bg-gradient-to-r from-[#A88BFF] via-[#D8FF3E] to-[#FF75B5]" />
+              </div>
+              <span className="text-[6.5px] font-semibold tracking-wide text-white/55">
+                Made for Campus ✦
+              </span>
+            </div>
+          </div>
+        ) : (
+          <>
         {/* Ambient aurora orbs inside phone */}
         <div
           aria-hidden="true"
@@ -125,7 +219,7 @@ export function LivePhonePreview({
                     </p>
                   </div>
                   <span className="glass-surface inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[8px] font-bold text-[#C2410C]">
-                    <Flame className="h-2.5 w-2.5" /> 5d
+                    <Flame className="h-2.5 w-2.5" /> 5d • Daily Drop
                   </span>
                 </div>
 
@@ -239,6 +333,159 @@ export function LivePhonePreview({
                     Join
                   </span>
                 </div>
+              </div>
+            </>
+          )}
+
+          {screen === 'plans' && (
+            <>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-[Poppins] text-[12px] font-extrabold">
+                    Plans &amp; Crews
+                  </p>
+                  <p className="text-[7px] text-[#5D577A]">
+                    Meetups, study jams &amp; check-ins
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-[#6842F5] px-2 py-1 text-[7px] font-bold text-white shadow-sm">
+                  <Plus className="h-2.5 w-2.5" /> Create plan
+                </span>
+              </div>
+
+              <div className="flex gap-1 text-[6.8px] font-bold">
+                <span className="glass-surface rounded-full px-2 py-0.5 text-[#5B3CE8]">
+                  🚀 Crews (3–6)
+                </span>
+                <span className="glass-surface rounded-full px-2 py-0.5 text-[#24143F]">
+                  🤝 Buddies
+                </span>
+                <span className="glass-surface rounded-full px-2 py-0.5 text-[#24143F]">
+                  📍 Check-in
+                </span>
+              </div>
+
+              <div className="flex gap-1 text-[6.5px] font-bold">
+                <span className="rounded-full bg-[#14112B] px-2 py-0.5 text-white">
+                  All
+                </span>
+                <span className="glass-surface rounded-full px-2 py-0.5 text-[#24143F]">
+                  🧋 Cafe
+                </span>
+                <span className="glass-surface rounded-full px-2 py-0.5 text-[#24143F]">
+                  🎬 Movies
+                </span>
+                <span className="glass-surface rounded-full px-2 py-0.5 text-[#BE185D]">
+                  💗 Girls-Only
+                </span>
+              </div>
+
+              <div className="bento-lavender rounded-[15px] p-2.5">
+                <div className="flex items-center justify-between text-[7px] font-bold text-[#6842F5]">
+                  <span>🧋 CAFE / FOOD</span>
+                  <span className="rounded-full bg-white/85 px-1.5 py-0.5 text-[6.5px] text-[#15803D]">
+                    3/5 joined
+                  </span>
+                </div>
+                <p className="mt-1 font-[Poppins] text-[9.5px] font-extrabold text-[#14112B]">
+                  Cold Coffee &amp; Project Sprint
+                </p>
+                <p className="mt-0.5 text-[7px] text-[#5D577A]">
+                  Today • 5:00 PM • Campus Cafe
+                </p>
+                <div className="mt-1.5 flex items-center justify-between">
+                  <span className="text-[7px] font-semibold text-[#5D577A]">
+                    Host: Ananya V.
+                  </span>
+                  <span className="rounded-full bg-[#14112B] px-2.5 py-0.5 text-[7px] font-bold text-white">
+                    Plan Chat
+                  </span>
+                </div>
+              </div>
+
+              <div className="bento-peach rounded-[14px] p-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5">
+                    <Users className="h-3 w-3 text-[#C2410C]" />
+                    <span className="text-[8px] font-extrabold">
+                      Weekend Hackathon Crew
+                    </span>
+                  </div>
+                  <span className="rounded-full bg-white/85 px-1.5 py-0.5 text-[6.5px] font-bold text-[#C2410C]">
+                    4 seats
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[6.8px] text-[#5D577A]">
+                  Need 1 Flutter + 1 UI designer
+                </p>
+              </div>
+            </>
+          )}
+
+          {screen === 'aura' && (
+            <>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-[Poppins] text-[11.5px] font-extrabold">
+                    Campus Aura &amp; Streaks
+                  </p>
+                  <p className="text-[6.8px] text-[#5D577A]">
+                    Real activity • Privacy toggle
+                  </p>
+                </div>
+                <span className="rounded-full bg-[#EEE9FF] px-2 py-0.5 text-[6.8px] font-bold text-[#6842F5]">
+                  Weekly Recap ↗
+                </span>
+              </div>
+
+              <div className="obsidian-stage rounded-[15px] p-2.5 text-white shadow-md">
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[6.5px] font-bold text-[#D8FF3E]">
+                    🧭 Explorer Title
+                  </span>
+                  <span className="text-[6.5px] font-semibold text-white/75">
+                    Score: Visible
+                  </span>
+                </div>
+                <div className="mt-1.5 flex items-baseline justify-between">
+                  <p className="font-[Poppins] text-base font-extrabold leading-none">
+                    245 <span className="text-[8px] font-semibold text-white/80">Aura</span>
+                  </p>
+                  <span className="text-[6.5px] font-bold text-[#FFE58F]">
+                    +45 this week
+                  </span>
+                </div>
+              </div>
+
+              <div className="bento-peach flex items-center justify-between rounded-[14px] p-2">
+                <div>
+                  <p className="text-[8.5px] font-extrabold text-[#14112B]">
+                    🔥 7-Day IST Vibe Streak
+                  </p>
+                  <p className="text-[6.5px] text-[#5D577A]">
+                    1 Monthly Recovery Pass Ready
+                  </p>
+                </div>
+                <span className="rounded-full bg-white/90 px-2 py-0.5 text-[6.5px] font-bold text-[#C2410C]">
+                  Active
+                </span>
+              </div>
+
+              <div className="glass-surface rounded-[14px] p-2">
+                <p className="text-[7.5px] font-extrabold text-[#24143F]">
+                  Campus Kudos Received
+                </p>
+                <div className="mt-1 flex flex-wrap gap-1 text-[6.3px] font-bold">
+                  <span className="rounded-full bg-[#FFE58F] px-1.5 py-0.5">🔥 Legend • 4</span>
+                  <span className="rounded-full bg-[#EEE9FF] px-1.5 py-0.5 text-[#5B3CE8]">🛟 Saved Me • 2</span>
+                  <span className="rounded-full bg-[#FCE9F3] px-1.5 py-0.5 text-[#BE185D]">📝 Notes • 5</span>
+                  <span className="rounded-full bg-[#E2FAEE] px-1.5 py-0.5 text-[#065F46]">✨ Company • 6</span>
+                </div>
+              </div>
+
+              <div className="bento-lavender flex items-center justify-between rounded-[12px] px-2.5 py-1.5 text-[7px] font-bold">
+                <span>🏆 Friends Board: #1 @kabir_cs</span>
+                <span className="text-[#6842F5]">Crews ↗</span>
               </div>
             </>
           )}
@@ -586,37 +833,47 @@ export function LivePhonePreview({
 
               <div className="bento-lavender flex items-center justify-between rounded-[12px] p-2">
                 <div className="flex items-center gap-1.5">
-                  <Lock className="h-3 w-3 text-[#6842F5]" />
-                  <span className="text-[7.5px] font-bold">Follow Approval</span>
+                  <ShieldCheck className="h-3 w-3 text-[#6842F5]" />
+                  <span className="text-[7.5px] font-bold">
+                    Safety Hub • Safe Walk
+                  </span>
                 </div>
-                <span className="rounded-full bg-[#6842F5] px-2 py-0.5 text-[6.5px] font-bold text-white">
-                  ON
+                <span className="rounded-full bg-[#15803D] px-2 py-0.5 text-[6.5px] font-bold text-white">
+                  SOS Ready
                 </span>
               </div>
 
               <div className="bento-peach flex items-center justify-between rounded-[12px] p-2">
                 <div className="flex items-center gap-1.5">
-                  <Sparkles className="h-3 w-3 text-[#C2410C]" />
-                  <span className="text-[7.5px] font-bold">Gen-Z Avatar Pack</span>
+                  <Bell className="h-3 w-3 text-[#C2410C]" />
+                  <span className="text-[7.5px] font-bold">
+                    Pop-ups &amp; Aura Invite
+                  </span>
                 </div>
-                <span className="text-[9px]">🪩 🦋 🧋</span>
+                <span className="rounded-full bg-white px-2 py-0.5 text-[6.5px] font-bold text-[#6842F5]">
+                  /invite
+                </span>
               </div>
             </>
           )}
         </div>
 
-        {/* Floating Frosted Glass Dock */}
+        {/* Floating Liquid Glass 5-Tab Dock */}
         <GlassBottomDock
           active={
-            screen === 'events'
-              ? 'events'
-              : screen === 'chats'
-                ? 'chats'
-                : screen === 'profile' || screen === 'verify'
-                  ? 'profile'
-                  : 'home'
+            screen === 'plans'
+              ? 'plans'
+              : screen === 'events'
+                ? 'events'
+                : screen === 'chats'
+                  ? 'chats'
+                  : screen === 'profile' || screen === 'verify'
+                    ? 'profile'
+                    : 'home'
           }
         />
+          </>
+        )}
       </div>
     </div>
   );

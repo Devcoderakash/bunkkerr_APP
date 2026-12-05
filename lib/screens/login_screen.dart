@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../widgets/app_snackbar.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/design/design_system.dart';
+import '../widgets/glass_container.dart';
 import '../widgets/gradient_button.dart';
 import '../widgets/onboarding_router.dart';
 import '../widgets/responsive_center.dart';
@@ -213,14 +214,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 ),
                                 const SizedBox(width: 12),
-                                BentoTile(
-                                  tone: CandyTone.lavender,
-                                  radius: 24,
-                                  padding: const EdgeInsets.all(14),
-                                  child: const Mascot(
-                                    mood: MascotMood.cheer,
-                                    size: 64,
-                                  ),
+                                const BrandLogoBadge(
+                                  size: 64,
+                                  borderRadius: 20,
+                                  glowOpacity: 0.34,
                                 ),
                               ],
                             )

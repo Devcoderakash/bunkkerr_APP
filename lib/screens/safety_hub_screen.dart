@@ -343,13 +343,33 @@ class _SafetyHubScreenState extends State<SafetyHubScreen> {
     }
   }
 
+  Future<void> _resolveSos(String alertId, String status) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await widget.safetyService.resolveSosAlert(alertId, status: status);
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        status == 'cancelled'
+            ? 'False alarm cancelled.'
+            : 'SOS marked resolved — glad you are safe.',
+      );
+      await _load();
+    } catch (e) {
+      if (!mounted) return;
+      showAppSnackBar(context, SupabaseErrorMapper.friendlyMessage(e), isError: true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: context.bgColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text('Safety Hub'),
       ),
       body: SafeArea(
@@ -575,19 +595,13 @@ class _SafetyHubScreenState extends State<SafetyHubScreen> {
                           OutlinedButton(
                             onPressed: _busy
                                 ? null
-                                : () async {
-                                    await widget.safetyService.resolveSosAlert(a.id, status: 'resolved');
-                                    await _load();
-                                  },
+                                : () => _resolveSos(a.id, 'resolved'),
                             child: const Text('Mark resolved'),
                           ),
                           TextButton(
                             onPressed: _busy
                                 ? null
-                                : () async {
-                                    await widget.safetyService.resolveSosAlert(a.id, status: 'cancelled');
-                                    await _load();
-                                  },
+                                : () => _resolveSos(a.id, 'cancelled'),
                             child: const Text('Accidental trigger (Cancel)'),
                           ),
                         ],

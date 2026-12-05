@@ -33,6 +33,7 @@ class _CrewsScreenState extends State<CrewsScreen> {
   late final CommunityService _communityService;
   late final BlockService _blockService;
   List<CrewSummary> _crews = const [];
+  final Set<String> _busyInviteIds = <String>{};
   bool _loading = true;
 
   @override
@@ -157,13 +158,35 @@ class _CrewsScreenState extends State<CrewsScreen> {
     }
   }
 
+  Future<void> _respondInvite(String crewId, {required bool accept}) async {
+    if (_busyInviteIds.contains(crewId)) return;
+    setState(() => _busyInviteIds.add(crewId));
+    try {
+      await _communityService.respondCrewInvite(crewId, accept: accept);
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        accept ? 'Joined crew!' : 'Crew invite declined.',
+      );
+      await _load(showSpinner: false);
+    } catch (e) {
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        SupabaseErrorMapper.friendlyMessage(e),
+        isError: true,
+      );
+    } finally {
+      if (mounted) setState(() => _busyInviteIds.remove(crewId));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: context.bgColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text('My Crews'),
         actions: [
           IconButton(
@@ -281,17 +304,22 @@ class _CrewsScreenState extends State<CrewsScreen> {
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
                                 TextButton(
-                                  onPressed: () => _communityService
-                                      .respondCrewInvite(
-                                        crew.id,
-                                        accept: false,
-                                      ),
+                                  onPressed: _busyInviteIds.contains(crew.id)
+                                      ? null
+                                      : () => _respondInvite(
+                                          crew.id,
+                                          accept: false,
+                                        ),
                                   child: const Text('Decline'),
                                 ),
                                 const SizedBox(width: 8),
                                 FilledButton(
-                                  onPressed: () => _communityService
-                                      .respondCrewInvite(crew.id, accept: true),
+                                  onPressed: _busyInviteIds.contains(crew.id)
+                                      ? null
+                                      : () => _respondInvite(
+                                          crew.id,
+                                          accept: true,
+                                        ),
                                   child: const Text('Accept invite'),
                                 ),
                               ],

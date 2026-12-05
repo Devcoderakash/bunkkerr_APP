@@ -49,7 +49,7 @@ export function AppPreviewSection() {
   return (
     <section
       id="app-preview"
-      className="plum-gradient relative overflow-hidden py-14 text-white sm:py-24"
+      className="obsidian-stage relative overflow-hidden py-14 text-white sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">

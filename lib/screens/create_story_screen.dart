@@ -100,10 +100,9 @@ class _CreateStoryScreenState extends State<CreateStoryScreen> {
     ];
     final previewText = _textController.text.trim();
 
-    return Scaffold(
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: context.bgColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text('New campus story'),
         actions: [
           Padding(

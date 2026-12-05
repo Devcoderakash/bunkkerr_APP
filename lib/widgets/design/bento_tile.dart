@@ -49,15 +49,16 @@ class _BentoTileState extends State<BentoTile> {
     final dark = context.isDark;
     final fill = widget.backgroundColor ?? context.candyFill(widget.tone);
     final border = widget.borderColor ?? context.candyBorder(widget.tone);
+    final glassTop = fill.withValues(alpha: dark ? 0.80 : 0.82);
     final highlightEnd = Color.lerp(
       fill,
       dark ? AppColors.darkSurfaceElevated : Colors.white,
-      dark ? 0.25 : 0.56,
-    )!;
+      dark ? 0.28 : 0.64,
+    )!.withValues(alpha: dark ? 0.66 : 0.68);
     final specularBorder = Color.lerp(
       border,
       Colors.white,
-      dark ? 0.12 : 0.52,
+      dark ? 0.22 : 0.72,
     )!;
     final cornerRadius = widget.radius ?? AppTheme.radiusBento;
     final borderRadius = BorderRadius.circular(cornerRadius);
@@ -117,33 +118,59 @@ class _BentoTileState extends State<BentoTile> {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [fill, highlightEnd],
+              colors: [glassTop, highlightEnd],
             ),
             borderRadius: borderRadius,
-            border: Border.all(color: specularBorder, width: 1.25),
+            border: Border.all(color: specularBorder, width: 1.35),
             boxShadow: context.softTintedShadow(
               context.candyAccent(widget.tone),
             ),
           ),
-          child: Material(
-            color: Colors.transparent,
+          child: ClipRRect(
             borderRadius: borderRadius,
-            child: InkWell(
-              borderRadius: borderRadius,
-              onTapDown: widget.onTap != null
-                  ? (_) => setState(() => _isPressed = true)
-                  : null,
-              onTapCancel: widget.onTap != null
-                  ? () => setState(() => _isPressed = false)
-                  : null,
-              onTap: widget.onTap == null
-                  ? null
-                  : () {
-                      setState(() => _isPressed = false);
-                      HapticFeedback.selectionClick();
-                      widget.onTap!();
-                    },
-              child: Padding(padding: widget.padding, child: innerContent),
+            child: Stack(
+              children: [
+                Material(
+                  color: Colors.transparent,
+                  borderRadius: borderRadius,
+                  child: InkWell(
+                    borderRadius: borderRadius,
+                    onTapDown: widget.onTap != null
+                        ? (_) => setState(() => _isPressed = true)
+                        : null,
+                    onTapCancel: widget.onTap != null
+                        ? () => setState(() => _isPressed = false)
+                        : null,
+                    onTap: widget.onTap == null
+                        ? null
+                        : () {
+                            setState(() => _isPressed = false);
+                            HapticFeedback.selectionClick();
+                            widget.onTap!();
+                          },
+                    child: Padding(padding: widget.padding, child: innerContent),
+                  ),
+                ),
+                Positioned(
+                  top: 0,
+                  left: 16,
+                  right: 16,
+                  child: IgnorePointer(
+                    child: Container(
+                      height: 1.5,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.white.withValues(alpha: 0.0),
+                            Colors.white.withValues(alpha: dark ? 0.28 : 0.90),
+                            Colors.white.withValues(alpha: 0.0),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

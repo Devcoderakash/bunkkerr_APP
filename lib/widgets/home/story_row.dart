@@ -30,6 +30,8 @@ class CampusStoryRow extends StatelessWidget {
     ];
 
     final textTheme = Theme.of(context).textTheme;
+    final scaleExtra = (MediaQuery.textScalerOf(context).scale(1.0) - 1.0)
+        .clamp(0.0, 0.8);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -41,7 +43,7 @@ class CampusStoryRow extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         SizedBox(
-          height: 94,
+          height: 98 + scaleExtra * 28,
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: [

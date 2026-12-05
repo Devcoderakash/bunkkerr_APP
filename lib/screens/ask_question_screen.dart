@@ -132,17 +132,13 @@ class _AskQuestionScreenState extends State<AskQuestionScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
+    return LiquidScaffold(
       extendBodyBehindAppBar: true,
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        foregroundColor: context.primaryText,
-        elevation: 0,
+      appBar: liquidAppBar(
+        context,
         title: const Text(AppStrings.askQuestionTitle),
       ),
-      body: ThreeDAmbientBackdrop(
-        child: SafeArea(
+      body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
             child: ResponsiveCenter(
@@ -270,7 +266,6 @@ class _AskQuestionScreenState extends State<AskQuestionScreen> {
             ),
           ),
         ),
-      ),
     );
   }
 }

@@ -221,16 +221,14 @@ class _ChooseHandleScreenState extends State<ChooseHandleScreen> {
         SocialService.validateHandleFormat(norm) == null &&
         (_checkResult == null || _checkResult!.available || isSameExisting);
 
-    return Scaffold(
+    return LiquidScaffold(
       appBar: widget.isEditing
-          ? AppBar(
+          ? liquidAppBar(
+              context,
               title: const Text('Change Bunkkerrs ID'),
-              backgroundColor: context.bgColor,
-              elevation: 0,
             )
           : null,
-      body: AuroraBackground(
-        child: SafeArea(
+      body: SafeArea(
           child: Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
@@ -359,7 +357,6 @@ class _ChooseHandleScreenState extends State<ChooseHandleScreen> {
             ),
           ),
         ),
-      ),
     );
   }
 }

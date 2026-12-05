@@ -291,12 +291,10 @@ class _SeniorsScreenState extends State<SeniorsScreen>
     final textTheme = Theme.of(context).textTheme;
     final showAskFab = _tabController.index == 1 && _questions.isNotEmpty;
 
-    return Scaffold(
-      backgroundColor: context.bgColor,
+    return LiquidScaffold(
       extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
+      appBar: liquidAppBar(
+        context,
         title: const Text(AppStrings.seniorsTitle),
         actions: [
           Semantics(
@@ -328,8 +326,7 @@ class _SeniorsScreenState extends State<SeniorsScreen>
                 .fadeIn(duration: 180.ms)
                 .scale(begin: const Offset(0.92, 0.92))
           : null,
-      body: AuroraBackground(
-        child: SafeArea(
+      body: SafeArea(
           child: ResponsiveCenter(
             maxWidth: 720,
             child: Column(
@@ -396,7 +393,6 @@ class _SeniorsScreenState extends State<SeniorsScreen>
             ),
           ),
         ),
-      ),
     );
   }
 

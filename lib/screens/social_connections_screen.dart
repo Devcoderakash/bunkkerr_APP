@@ -268,13 +268,12 @@ class _SocialConnectionsScreenState extends State<SocialConnectionsScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: Text(
           _isOwnProfile ? 'Followers & Requests' : widget.targetUserName,
         ),
-        backgroundColor: context.bgColor,
-        elevation: 0,
         bottom: TabBar(
           controller: _tabController,
           isScrollable: _isOwnProfile,
@@ -286,8 +285,7 @@ class _SocialConnectionsScreenState extends State<SocialConnectionsScreen>
           ],
         ),
       ),
-      body: AuroraBackground(
-        child: TabBarView(
+      body: TabBarView(
           controller: _tabController,
           children: [
             _buildList(
@@ -379,7 +377,6 @@ class _SocialConnectionsScreenState extends State<SocialConnectionsScreen>
               ),
           ],
         ),
-      ),
     );
   }
 }

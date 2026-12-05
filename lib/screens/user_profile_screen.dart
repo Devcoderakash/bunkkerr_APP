@@ -390,13 +390,12 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     final textTheme = Theme.of(context).textTheme;
     final profile = _profile;
 
-    return Scaffold(
-      appBar: AppBar(
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: Text(
           profile?.handle != null ? '@${profile!.handle}' : 'Student Profile',
         ),
-        backgroundColor: context.bgColor,
-        elevation: 0,
         actions: [
           if (profile != null && profile.myFollowState != FollowState.self)
             PopupMenuButton<String>(
@@ -417,8 +416,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
             ),
         ],
       ),
-      body: AuroraBackground(
-        child: _loading
+      body: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
             ? Center(
@@ -815,7 +813,6 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                   ),
                 ),
               ),
-      ),
     );
   }
 }

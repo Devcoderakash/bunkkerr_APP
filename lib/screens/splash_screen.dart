@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,7 +12,7 @@ import '../theme/app_theme.dart';
 import '../widgets/onboarding_router.dart';
 import 'welcome_onboarding_screen.dart';
 
-/// 3D Candy-Violet layered launch splash screen matching Bunkkerrs' visual identity.
+/// Flagship Gen-Z Liquid Glass launch splash built around the Bunkkerrs prism logo.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -54,243 +56,204 @@ class _SplashScreenState extends State<SplashScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFF070412),
         body: LayoutBuilder(
           builder: (context, constraints) {
             final totalH = constraints.maxHeight;
-            final isCompact = totalH < 700;
-            final archTop = isCompact
-                ? (totalH * 0.48).clamp(245.0, 320.0)
-                : (totalH * 0.54).clamp(320.0, 500.0);
-            const badgeSize = 70.0;
+            final totalW = constraints.maxWidth;
+            final isCompact = totalH < 700 || totalW < 365;
+            final logoSize = isCompact ? 114.0 : 138.0;
 
-            final heroArt = ShaderMask(
-              blendMode: BlendMode.dstIn,
-              shaderCallback: (bounds) => const RadialGradient(
-                center: Alignment.center,
-                radius: 0.72,
-                colors: [Colors.white, Colors.white, Colors.transparent],
-                stops: [0.0, 0.76, 1.0],
-              ).createShader(bounds),
-              child: Image.asset(
-                'assets/images/splash_slide_1.png',
-                fit: BoxFit.contain,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            final brandBadgePill = _FrostPill(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: AppColors.accentLime,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.accentLime.withValues(alpha: 0.72),
+                          blurRadius: 8,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    'CAMPUS SOCIAL OS',
+                    style: textTheme.labelSmall?.copyWith(
+                      color: Colors.white.withValues(alpha: 0.92),
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.5,
+                    ),
+                  ),
+                ],
               ),
             );
 
-            final lowerCopy = Column(
+            final logoHero = _GenZLogoStage(
+              logoSize: logoSize,
+              isCompact: isCompact,
+              disableAnimations: disableAnimations,
+            );
+
+            final wordmarkBlock = Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 13,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.candyLavender,
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(
-                      color: AppColors.accentPurple.withValues(alpha: 0.22),
-                    ),
-                  ),
+                ShaderMask(
+                  shaderCallback: (bounds) => const LinearGradient(
+                    colors: [
+                      Colors.white,
+                      Color(0xFFF3EEFF),
+                      Color(0xFFCBB6FF),
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ).createShader(bounds),
                   child: Text(
-                    'CAMPUS LIVE',
-                    style: textTheme.labelSmall?.copyWith(
-                      color: AppColors.accentPurple,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.1,
+                    AppStrings.brandHandle,
+                    style: textTheme.displayLarge?.copyWith(
+                      color: Colors.white,
+                      fontSize: isCompact ? 34 : 42,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: -1.4,
+                      height: 1.0,
                     ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
-                const SizedBox(height: 14),
-                Text(
-                  AppStrings.appName,
-                  style: textTheme.displayLarge?.copyWith(
-                    color: AppColors.ink,
-                    fontSize: 34,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: -0.9,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
                 Text(
                   AppStrings.tagline,
                   style: textTheme.bodyLarge?.copyWith(
-                    color: AppColors.textSecondary,
+                    color: Colors.white.withValues(alpha: 0.78),
+                    fontSize: isCompact ? 14 : 15.5,
                     fontWeight: FontWeight.w600,
+                    letterSpacing: -0.1,
                   ),
                   textAlign: TextAlign.center,
                 ),
+                if (!isCompact) ...[
+                  const SizedBox(height: 18),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: const [
+                      _MicroGlassTag(label: 'Daily Drops'),
+                      _MicroGlassTag(label: 'ID Verified'),
+                      _MicroGlassTag(label: 'Safe Walk'),
+                    ],
+                  ),
+                ],
               ],
             );
 
             return Stack(
               fit: StackFit.expand,
               children: [
-                // Saturated Electric-Violet + Candy Pink 3D Header
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: archTop + 76,
-                  child: DecoratedBox(
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          Color(0xFF4528A8),
-                          Color(0xFF5A3DF8),
-                          Color(0xFF7C3AED),
-                          Color(0xFFEC4899),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                // Deep obsidian-violet backdrop canvas
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Color(0xFF070412),
+                        Color(0xFF130B2C),
+                        Color(0xFF0A0619),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
-                    child: Stack(
-                      fit: StackFit.expand,
+                  ),
+                ),
+
+                // Ambient chromatic aura washes
+                Positioned(
+                  top: -90,
+                  left: -70,
+                  child: _AuraWash(
+                    size: isCompact ? 260 : 340,
+                    color: AppColors.accentPurple.withValues(alpha: 0.42),
+                  ),
+                ),
+                Positioned(
+                  top: totalH * 0.22,
+                  right: -95,
+                  child: _AuraWash(
+                    size: isCompact ? 240 : 320,
+                    color: AppColors.accentPink.withValues(alpha: 0.28),
+                  ),
+                ),
+                Positioned(
+                  bottom: -100,
+                  left: totalW * 0.14,
+                  child: _AuraWash(
+                    size: isCompact ? 250 : 330,
+                    color: AppColors.accentSky.withValues(alpha: 0.22),
+                  ),
+                ),
+
+                // Geometric orbital wireframes framing the brand mark
+                IgnorePointer(
+                  child: CustomPaint(
+                    painter: _OrbitRingsPainter(
+                      centerYFraction: isCompact ? 0.41 : 0.43,
+                    ),
+                  ),
+                ),
+
+                // Foreground layout
+                SafeArea(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: isCompact ? 14 : 22,
+                    ),
+                    child: Column(
                       children: [
-                        Positioned(
-                          top: -40,
-                          right: -30,
-                          child: Container(
-                            width: 220,
-                            height: 220,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: RadialGradient(
-                                colors: [
-                                  AppColors.accentPink.withValues(alpha: 0.38),
-                                  Colors.transparent,
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 30,
-                          left: -50,
-                          child: Container(
-                            width: 220,
-                            height: 220,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: RadialGradient(
-                                colors: [
-                                  AppColors.accentSky.withValues(alpha: 0.28),
-                                  Colors.transparent,
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                        SafeArea(
-                          bottom: false,
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(28, 28, 28, 58),
-                            child: Center(
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 320),
-                                child: disableAnimations
-                                    ? heroArt
-                                    : heroArt
-                                          .animate()
-                                          .fadeIn(
-                                            duration: 650.ms,
-                                            curve: Curves.easeOut,
-                                          )
-                                          .scale(
-                                            begin: const Offset(0.92, 0.92),
-                                            end: const Offset(1.0, 1.0),
-                                            duration: 700.ms,
-                                            curve: Curves.easeOutBack,
-                                          ),
-                              ),
-                            ),
-                          ),
+                        const SizedBox(height: 6),
+                        disableAnimations
+                            ? brandBadgePill
+                            : brandBadgePill
+                                  .animate()
+                                  .fadeIn(duration: 420.ms)
+                                  .slideY(begin: -0.14, end: 0),
+                        const Spacer(flex: 2),
+                        disableAnimations
+                            ? logoHero
+                            : logoHero
+                                  .animate()
+                                  .fadeIn(duration: 540.ms)
+                                  .scale(
+                                    begin: const Offset(0.86, 0.86),
+                                    end: const Offset(1.0, 1.0),
+                                    duration: 620.ms,
+                                    curve: Curves.easeOutBack,
+                                  ),
+                        SizedBox(height: isCompact ? 20 : 28),
+                        disableAnimations
+                            ? wordmarkBlock
+                            : wordmarkBlock
+                                  .animate()
+                                  .fadeIn(delay: 140.ms, duration: 500.ms)
+                                  .slideY(
+                                    begin: 0.12,
+                                    end: 0,
+                                    duration: 500.ms,
+                                    curve: Curves.easeOutCubic,
+                                  ),
+                        const Spacer(flex: 3),
+                        _SplashProgressFooter(
+                          disableAnimations: disableAnimations,
+                          textTheme: textTheme,
                         ),
                       ],
                     ),
-                  ),
-                ),
-
-                // Sweeping convex 3D white horizon arch
-                Positioned(
-                  top: archTop,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: CustomPaint(
-                    painter: const ConvexArchShadowPainter(),
-                    child: ClipPath(
-                      clipper: const ConvexArchClipper(),
-                      child: Container(
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [Color(0xFFFFFFFF), Color(0xFFF5F1FF)],
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                          ),
-                        ),
-                        child: SafeArea(
-                          top: false,
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(
-                              24,
-                              badgeSize * 0.68 + 26,
-                              24,
-                              20,
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                disableAnimations
-                                    ? lowerCopy
-                                    : lowerCopy
-                                          .animate()
-                                          .fadeIn(
-                                            delay: 140.ms,
-                                            duration: 550.ms,
-                                          )
-                                          .slideY(
-                                            begin: 0.12,
-                                            end: 0,
-                                            duration: 550.ms,
-                                            curve: Curves.easeOutCubic,
-                                          ),
-                                Text(
-                                  AppStrings.madeForCampus,
-                                  style: textTheme.bodySmall?.copyWith(
-                                    color: AppColors.textSecondary,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-
-                // Centered 3D floating Bunkkerrs badge sitting on the arch seam
-                Positioned(
-                  top: archTop - (badgeSize * 0.44),
-                  left: 0,
-                  right: 0,
-                  child: Center(
-                    child: disableAnimations
-                        ? const Splash3DBrandBadge(size: badgeSize)
-                        : const Splash3DBrandBadge(size: badgeSize)
-                              .animate()
-                              .scale(
-                                begin: const Offset(0.82, 0.82),
-                                end: const Offset(1.0, 1.0),
-                                duration: 600.ms,
-                                curve: Curves.easeOutBack,
-                              ),
                   ),
                 ),
               ],
@@ -300,4 +263,432 @@ class _SplashScreenState extends State<SplashScreen> {
       ),
     );
   }
+}
+
+class _GenZLogoStage extends StatelessWidget {
+  const _GenZLogoStage({
+    required this.logoSize,
+    required this.isCompact,
+    required this.disableAnimations,
+  });
+
+  final double logoSize;
+  final bool isCompact;
+  final bool disableAnimations;
+
+  @override
+  Widget build(BuildContext context) {
+    final stageW = isCompact ? 250.0 : 284.0;
+    final stageH = logoSize + (isCompact ? 48.0 : 62.0);
+    final frameSize = logoSize + 24;
+    final outerRadius = BorderRadius.circular(frameSize * 0.28);
+    final logoRadius = BorderRadius.circular(logoSize * 0.25);
+
+    final topSticker = const _FloatingMoodSticker(
+      emoji: '🪩',
+      label: 'free hour',
+      tilt: -0.09,
+      accent: Color(0xFFA88BFF),
+    );
+    final bottomSticker = const _FloatingMoodSticker(
+      emoji: '⚡',
+      label: 'crews 3–6',
+      tilt: 0.08,
+      accent: AppColors.accentLime,
+    );
+
+    return SizedBox(
+      width: stageW,
+      height: stageH,
+      child: Stack(
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          // Soft ambient backlight behind logo frame
+          Container(
+            width: frameSize + 44,
+            height: frameSize + 44,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  AppColors.accentPurple.withValues(alpha: 0.52),
+                  AppColors.accentPink.withValues(alpha: 0.22),
+                  Colors.transparent,
+                ],
+                stops: const [0.0, 0.55, 1.0],
+              ),
+            ),
+          ),
+
+          // Smoked Liquid Glass pedestal holding the frosted 'b✦' emblem
+          Transform.rotate(
+            angle: -0.025,
+            child: ClipRRect(
+              borderRadius: outerRadius,
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                child: Container(
+                  width: frameSize,
+                  height: frameSize,
+                  padding: const EdgeInsets.all(11),
+                  decoration: BoxDecoration(
+                    borderRadius: outerRadius,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Colors.white.withValues(alpha: 0.20),
+                        Colors.white.withValues(alpha: 0.05),
+                        AppColors.accentPurple.withValues(alpha: 0.16),
+                      ],
+                    ),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.44),
+                      width: 1.4,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.accentPurple.withValues(alpha: 0.45),
+                        blurRadius: 34,
+                        offset: const Offset(0, 14),
+                      ),
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.45),
+                        blurRadius: 20,
+                        offset: const Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: logoRadius,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Image.asset(
+                          'assets/images/app_logo.png',
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, _, _) => Container(
+                            decoration: const BoxDecoration(
+                              gradient: AppColors.accentGradient,
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              'b',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: logoSize * 0.54,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ),
+                        ),
+                        // Top specular glass catchlight sheen
+                        Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          height: logoSize * 0.36,
+                          child: IgnorePointer(
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    Colors.white.withValues(alpha: 0.24),
+                                    Colors.white.withValues(alpha: 0.0),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Orbiting Liquid Glass vibe chips
+          Positioned(
+            top: isCompact ? 0 : 4,
+            left: isCompact ? 4 : 0,
+            child: disableAnimations
+                ? topSticker
+                : topSticker
+                      .animate()
+                      .fadeIn(delay: 240.ms, duration: 420.ms)
+                      .slideX(begin: -0.18, end: 0),
+          ),
+          Positioned(
+            bottom: isCompact ? 0 : 4,
+            right: isCompact ? 4 : 0,
+            child: disableAnimations
+                ? bottomSticker
+                : bottomSticker
+                      .animate()
+                      .fadeIn(delay: 320.ms, duration: 420.ms)
+                      .slideX(begin: 0.18, end: 0),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FloatingMoodSticker extends StatelessWidget {
+  const _FloatingMoodSticker({
+    required this.emoji,
+    required this.label,
+    required this.tilt,
+    required this.accent,
+  });
+
+  final String emoji;
+  final String label;
+  final double tilt;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Transform.rotate(
+      angle: tilt,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(999),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(999),
+              color: const Color(0xFF1A1335).withValues(alpha: 0.72),
+              border: Border.all(
+                color: accent.withValues(alpha: 0.55),
+                width: 1.1,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.28),
+                  blurRadius: 12,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(emoji, style: const TextStyle(fontSize: 12)),
+                const SizedBox(width: 5),
+                Text(
+                  label,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.1,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FrostPill extends StatelessWidget {
+  const _FrostPill({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(999),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            gradient: LinearGradient(
+              colors: [
+                Colors.white.withValues(alpha: 0.16),
+                Colors.white.withValues(alpha: 0.06),
+              ],
+            ),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.26),
+              width: 1.0,
+            ),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+class _MicroGlassTag extends StatelessWidget {
+  const _MicroGlassTag({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(999),
+        color: Colors.white.withValues(alpha: 0.08),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.18),
+        ),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: Colors.white.withValues(alpha: 0.86),
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+class _SplashProgressFooter extends StatelessWidget {
+  const _SplashProgressFooter({
+    required this.disableAnimations,
+    required this.textTheme,
+  });
+
+  final bool disableAnimations;
+  final TextTheme textTheme;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 132,
+          height: 4,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(999),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0.18, end: 1.0),
+            duration: disableAnimations
+                ? Duration.zero
+                : const Duration(milliseconds: 1850),
+            curve: Curves.easeOutCubic,
+            builder: (context, progress, _) => FractionallySizedBox(
+              alignment: Alignment.centerLeft,
+              widthFactor: progress,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [
+                      AppColors.accentPurple,
+                      Color(0xFFA88BFF),
+                      AppColors.accentLime,
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          AppStrings.madeForCampus,
+          style: textTheme.bodySmall?.copyWith(
+            color: Colors.white.withValues(alpha: 0.62),
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.2,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _AuraWash extends StatelessWidget {
+  const _AuraWash({required this.size, required this.color});
+
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [color, color.withValues(alpha: 0.0)],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OrbitRingsPainter extends CustomPainter {
+  const _OrbitRingsPainter({required this.centerYFraction});
+
+  final double centerYFraction;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height * centerYFraction);
+    final baseR = math.min(size.width, size.height) * 0.34;
+
+    final innerPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0
+      ..color = Colors.white.withValues(alpha: 0.08);
+    canvas.drawCircle(center, baseR, innerPaint);
+
+    final outerPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.1
+      ..shader = LinearGradient(
+        colors: [
+          Colors.white.withValues(alpha: 0.16),
+          AppColors.accentPink.withValues(alpha: 0.12),
+          Colors.white.withValues(alpha: 0.03),
+        ],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ).createShader(Rect.fromCircle(center: center, radius: baseR * 1.48));
+    canvas.drawCircle(center, baseR * 1.48, outerPaint);
+
+    // Subtle 4-point star flecks in orbit
+    final starPaint = Paint()..color = Colors.white.withValues(alpha: 0.28);
+    canvas.drawCircle(
+      center + Offset(baseR * 1.18, -baseR * 0.88),
+      2.0,
+      starPaint,
+    );
+    canvas.drawCircle(
+      center + Offset(-baseR * 1.24, baseR * 0.82),
+      1.6,
+      starPaint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _OrbitRingsPainter oldDelegate) =>
+      oldDelegate.centerYFraction != centerYFraction;
 }

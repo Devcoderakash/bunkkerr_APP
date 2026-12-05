@@ -144,13 +144,35 @@ class _CircleCheckinScreenState extends State<CircleCheckinScreen> {
     }
   }
 
+  Future<void> _respondPing(String pingId, {required bool accept}) async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await _communityService.respondJoinPing(pingId, accept: accept);
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        accept ? 'Check-in ping accepted!' : 'Check-in ping declined.',
+      );
+      await _load(showSpinner: false);
+    } catch (e) {
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        SupabaseErrorMapper.friendlyMessage(e),
+        isError: true,
+      );
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: context.bgColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text('Circle Check-in'),
       ),
       body: SafeArea(
@@ -328,16 +350,24 @@ class _CircleCheckinScreenState extends State<CircleCheckinScreen> {
                                     Icons.close_rounded,
                                     color: AppColors.error,
                                   ),
-                                  onPressed: () => _communityService
-                                      .respondJoinPing(ping.id, accept: false),
+                                  onPressed: _saving
+                                      ? null
+                                      : () => _respondPing(
+                                          ping.id,
+                                          accept: false,
+                                        ),
                                 ),
                                 IconButton(
                                   icon: const Icon(
                                     Icons.check_circle_rounded,
                                     color: AppColors.success,
                                   ),
-                                  onPressed: () => _communityService
-                                      .respondJoinPing(ping.id, accept: true),
+                                  onPressed: _saving
+                                      ? null
+                                      : () => _respondPing(
+                                          ping.id,
+                                          accept: true,
+                                        ),
                                 ),
                               ],
                             ),

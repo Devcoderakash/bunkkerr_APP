@@ -9,6 +9,7 @@ import '../theme/app_theme.dart';
 import '../widgets/app_snackbar.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/design/design_system.dart';
+import '../widgets/glass_container.dart';
 import '../widgets/gradient_button.dart';
 import '../widgets/onboarding_router.dart';
 import '../widgets/responsive_center.dart';
@@ -168,7 +169,19 @@ class _SignupScreenState extends State<SignupScreen> {
                     children: [
                       Row(
                         children: [
-                          const Mascot(mood: MascotMood.happy, size: 46),
+                          const BrandLogoBadge(
+                            size: 46,
+                            borderRadius: 15,
+                            glowOpacity: 0.30,
+                          ),
+                          const SizedBox(width: 10),
+                          Text(
+                            AppStrings.brandHandle,
+                            style: textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.4,
+                            ),
+                          ),
                           const Spacer(),
                           if (Navigator.of(context).canPop())
                             IconButton(

@@ -285,10 +285,9 @@ class _MatchesScreenState extends State<MatchesScreen> {
         ? ''
         : ' • ${AppStrings.studentCount(_matches.length)}';
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: context.bgColor,
-        elevation: 0,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text(AppStrings.matchesTitle),
         actions: [
           IconButton(
@@ -577,13 +576,15 @@ class _IncomingRequestsStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final scaleExtra = (MediaQuery.textScalerOf(context).scale(1.0) - 1.0)
+        .clamp(0.0, 0.8);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(AppStrings.incomingRequestsTitle, style: textTheme.titleMedium),
         const SizedBox(height: 8),
         SizedBox(
-          height: 88,
+          height: 92 + scaleExtra * 34,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: requests.length,

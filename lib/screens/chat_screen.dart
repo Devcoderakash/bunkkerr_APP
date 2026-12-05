@@ -13,6 +13,7 @@ import '../theme/app_strings.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_snackbar.dart';
 import '../widgets/avatar_badge.dart';
+import '../widgets/design/design_system.dart';
 import '../widgets/glass_container.dart';
 import '../widgets/message_bubble.dart';
 import '../widgets/report_sheet.dart';
@@ -265,11 +266,9 @@ class _ChatScreenState extends State<ChatScreen> {
     final textTheme = Theme.of(context).textTheme;
     final student = widget.conversation.student;
 
-    return Scaffold(
-      backgroundColor: context.chatCanvasColor,
-      appBar: AppBar(
-        backgroundColor: context.surfaceColor,
-        elevation: 0,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         titleSpacing: 0,
         title: Row(
           children: [

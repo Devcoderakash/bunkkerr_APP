@@ -1,11 +1,15 @@
 export const LAUNCH_STATUS = {
   appName: 'Bunkkerrs',
   tagline: 'Skip class. Not the people.',
-  ctaLabel: 'ANDROID APP — COMING SOON',
-  navCtaLabel: 'Android Coming Soon',
-  modalTitle: 'Something exciting is on the way!',
+  apkDownloadUrl: 'https://3bntyfmwlow2t3zk.public.blob.vercel-storage.com/Bunkkerrs.apk',
+  apkFileName: 'Bunkkerrs.apk',
+  apkSizeShort: '69 MB',
+  apkSizeLabel: 'Android APK • 69 MB',
+  ctaLabel: 'DOWNLOAD ANDROID APK',
+  navCtaLabel: 'Download APK',
+  modalTitle: 'Install Bunkkerrs on Android',
   modalBody:
-    'Bunkkerrs for Android is finishing closed-beta polish and launching soon. Stay tuned!',
+    'Download the official Bunkkerrs Android release APK directly (69 MB). If Android asks, enable "Install unknown apps" once for your browser to complete setup.',
   bannerHeadlineTop: 'YOUR CAMPUS.',
   bannerHeadlineMid: 'YOUR PEOPLE.',
   bannerHeadlineBottom: 'YOUR NEXT CHAPTER.',
@@ -106,6 +110,22 @@ export const OPEN_JAM_EXAMPLES = [
   },
 ];
 
+export const CAMPUS_KUDOS_ITEMS = [
+  { emoji: '🔥', label: 'Legend', tagline: 'Came through big time', tone: '#FFE58F' },
+  { emoji: '🛟', label: 'Saved Me', tagline: 'Clutch rescue on campus', tone: '#D9D0FF' },
+  { emoji: '📝', label: 'Great Notes', tagline: 'Exam-saving study material', tone: '#FFAD9E' },
+  { emoji: '✨', label: 'Great Company', tagline: 'Easygoing, zero awkwardness', tone: '#E2FAEE' },
+  { emoji: '🎓', label: 'Helpful Senior', tagline: 'Warm guidance & honest advice', tone: '#EEE9FF' },
+] as const;
+
+export const AURA_EARN_RULES = [
+  { action: 'Confirmed Meetup ("We met")', points: '+20 Aura' },
+  { action: 'Verified Event Attendance', points: '+15 Aura' },
+  { action: 'Daily Vibe Check-in', points: '+5 Aura' },
+  { action: 'Helpful Q&A Upvote', points: '+5 Aura' },
+  { action: '24h Story Participation', points: '+4 Aura' },
+] as const;
+
 export const CAMPUS_PULSE_ITEMS = [
   { label: 'Skipping class', tag: 'Bunk', color: '#FFE58F' },
   { label: 'Locking in', tag: 'Study', color: '#D9D0FF' },
@@ -195,15 +215,18 @@ export const HOW_IT_WORKS_STEPS: StepItem[] = [
   },
   {
     number: '03',
-    title: 'VIBE, ASK & CONNECT',
+    title: 'PLANS, CREWS & SAFETY',
     description:
-      'Share daily vibes, join Open Jams, ask verified seniors for guidance, and chat safely inside your college.',
+      'Create Cafe or Study plans, join Crews of 3–6, ask seniors, earn Aura streaks, and stay safe with Safe Walk & SOS.',
     accent: '#D9D0FF',
   },
 ];
 
 export type PreviewScreenId =
+  | 'splash'
   | 'home'
+  | 'plans'
+  | 'aura'
   | 'verify'
   | 'seniors'
   | 'matches'
@@ -221,19 +244,43 @@ export interface ScreenshotItem {
 
 export const APP_SCREENSHOTS: ScreenshotItem[] = [
   {
+    id: 'splash',
+    title: 'Gen-Z Liquid Glass Splash',
+    tabLabel: 'Splash',
+    caption:
+      'Obsidian-violet aura canvas, smoked Liquid Glass prism frame housing the new crystal "b✦" emblem, orbital chrome rings & floating mood stickers.',
+    imageSrc: '/images/app_logo.png',
+  },
+  {
     id: 'home',
-    title: 'Home & Vibes',
+    title: 'Home, Daily Drop & Aura',
     tabLabel: 'Home & Vibes',
     caption:
-      "Frosted Glass + Gen-Z Vibes (🛹 🎧 🧋 🪩 🕯️), Daily Quest streaks, Campus Pulse, and Open Jams.",
+      'Liquid Glass Bento cards, 24h Campus Stories, Daily Drop prompts, timezone-synced Streaks & Campus Pulse.',
     imageSrc: '/screenshots/screen-home.png',
+  },
+  {
+    id: 'plans',
+    title: 'Plans, Crews (3–6) & Check-ins',
+    tabLabel: 'Plans & Crews',
+    caption:
+      'Browse Cafe, Movie & City meetups, form Crews of 3–6 buddies, post Circle Check-ins & chat inside plan groups.',
+    imageSrc: '/screenshots/screen-home.png',
+  },
+  {
+    id: 'aura',
+    title: 'Campus Aura, Streaks & Kudos',
+    tabLabel: 'Aura & Kudos',
+    caption:
+      'Earn Aura points & Campus Titles from real meetups, keep IST Streaks alive with 1 Monthly Recovery Pass, send 5 Kudos badges & view Weekly Recaps.',
+    imageSrc: '/screenshots/screen-profile.png',
   },
   {
     id: 'verify',
     title: 'Verify ID + @Handle',
     tabLabel: 'Verify ID',
     caption:
-      'Sign up with any email, upload your college ID once (auto-purged after 30 days), and claim your @handle.',
+      'Sign up with any email (Primary-Inbox OTP), verify your college ID once (30-day auto-purge), and claim your @handle.',
     imageSrc: '/screenshots/screen-profile.png',
   },
   {
@@ -254,26 +301,26 @@ export const APP_SCREENSHOTS: ScreenshotItem[] = [
   },
   {
     id: 'events',
-    title: 'Campus Events',
+    title: 'Live Campus Events',
     tabLabel: 'Events',
     caption:
-      'Explore campus hackathons, fests, and workshops, bookmark favorites, and register in one tap.',
+      'Admin-curated & student-submitted hackathons, fests & workshops synced live with 1-tap RSVP and Girls-only controls.',
     imageSrc: '/screenshots/screen-events.png',
   },
   {
     id: 'chats',
-    title: 'Realtime Chats',
+    title: 'Chats & Heads-Up Chime',
     tabLabel: 'Chats',
     caption:
-      'Move from match or mentorship request into live 1-on-1 conversations with block & report controls.',
+      'Realtime 1-on-1 & plan group chats with native Android heads-up pop-up alerts and Bunkkerrs signature pop chime.',
     imageSrc: '/screenshots/screen-chats.png',
   },
   {
     id: 'profile',
-    title: 'Profile & Safety',
-    tabLabel: 'Profile',
+    title: 'Safety Hub, Aura & Invite',
+    tabLabel: 'Profile & Safety',
     caption:
-      'Customize your @handle, Gen-Z emoji avatar, Follow Approval privacy, streaks, and safety settings.',
+      'Aura leaderboards, monthly Streak Recovery Pass, Safe Walk ETA tracking, SOS alerts & direct friend Invite links.',
     imageSrc: '/screenshots/screen-profile.png',
   },
 ];
@@ -300,13 +347,13 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Ask a Senior connects you with verified upperclassmen and alumni from your college. Browse topic Q&A on placements, DSA, hackathons, internships, and exams, or send a 1-on-1 mentorship request to open a private chat.',
   },
   {
-    question: 'What safety and privacy controls are built in?',
+    question: 'What safety, Safe Walk & notification features are built in?',
     answer:
-      'Matches, search, daily plans, and Q&A are scoped to your college and enforce server-side Row-Level Security. You can block or report users anytime, Female accounts default to Follow Approval ON, and Girls-only matching and events stay exclusive.',
+      'Matches, plans, and Q&A are college-scoped with Row-Level Security. Female accounts default to Follow Approval ON and Girls-only event/plan toggles, Safe Walk tracks live ETA check-ins with a trusted buddy, SOS alerts notify trusted contacts, and Android heads-up alerts play Bunkkerrs custom pop chime.',
   },
   {
-    question: 'Is Bunkkerrs free and when does Android launch?',
+    question: 'Is Bunkkerrs free and where can I download Android?',
     answer:
-      'Yes, Bunkkerrs is built to be free for students. The Android build is currently wrapping up closed-beta checks—tap "Android Coming Soon" anytime for launch readiness. iOS is not available yet.',
+      'Yes, Bunkkerrs is free for students. Tap "Download APK" anywhere on this website to download Bunkkerrs.apk (69 MB) directly onto your Android phone and install in seconds. iOS is coming soon.',
   },
 ];

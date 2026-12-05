@@ -60,8 +60,19 @@ class _InkButtonState extends State<InkButton> {
             width: widget.expand ? double.infinity : null,
             height: widget.height < 48 ? 48 : widget.height,
             decoration: BoxDecoration(
-              color: bg,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color.lerp(bg, Colors.white, context.isDark ? 0.12 : 0.10) ?? bg,
+                  bg,
+                ],
+              ),
               borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: context.isDark ? 0.25 : 0.22),
+                width: 1.1,
+              ),
               boxShadow: isDisabled ? null : context.softTintedShadow(bg),
             ),
             child: Material(

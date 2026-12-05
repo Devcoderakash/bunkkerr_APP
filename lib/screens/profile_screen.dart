@@ -433,7 +433,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _planService.streakDays + _campusFeedService.bonusStreakDays;
 
     final scaffold = Scaffold(
-      backgroundColor: canPop ? context.bgColor : Colors.transparent,
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         bottom: canPop,
         child: SingleChildScrollView(
@@ -462,14 +462,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       const SizedBox(width: 4),
                     ],
-                    Text(
-                      AppStrings.brandHandle,
-                      style: textTheme.headlineLarge?.copyWith(
-                        fontSize: 23,
-                        letterSpacing: -0.6,
+                    const BrandLogoBadge(
+                      size: 28,
+                      borderRadius: 9,
+                      glowOpacity: 0.22,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        AppStrings.brandHandle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.headlineLarge?.copyWith(
+                          fontSize: 22,
+                          letterSpacing: -0.6,
+                        ),
                       ),
                     ),
-                    const Spacer(),
+                    const SizedBox(width: 4),
                     NotificationBellButton(
                       onTap: () =>
                           showNotificationPanel(context, currentUser: _user),
@@ -1405,7 +1415,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         if (didPop) return;
         Navigator.of(context).pop(_user);
       },
-      child: scaffold,
+      child: AuroraBackground(child: scaffold),
     );
   }
 }

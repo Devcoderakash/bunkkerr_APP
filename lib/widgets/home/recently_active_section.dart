@@ -26,6 +26,8 @@ class RecentlyActiveSection extends StatelessWidget {
     if (students.isEmpty) return const SizedBox.shrink();
 
     final textTheme = Theme.of(context).textTheme;
+    final scaleExtra = (MediaQuery.textScalerOf(context).scale(1.0) - 1.0)
+        .clamp(0.0, 0.8);
     const tones = [
       CandyTone.lavender,
       CandyTone.peach,
@@ -43,7 +45,7 @@ class RecentlyActiveSection extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         SizedBox(
-          height: 118,
+          height: 120 + scaleExtra * 32,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: students.take(8).length,

@@ -14,6 +14,7 @@ import '../services/senior_service.dart';
 import '../theme/app_strings.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_snackbar.dart';
+import '../widgets/design/design_system.dart';
 import '../widgets/glass_container.dart';
 import '../widgets/gradient_button.dart';
 import '../widgets/report_sheet.dart';
@@ -210,13 +211,10 @@ class _SeniorProfileScreenState extends State<SeniorProfileScreen> {
     final senior = widget.senior;
     final dark = context.isDark;
 
-    return Scaffold(
+    return LiquidScaffold(
       extendBodyBehindAppBar: true,
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        foregroundColor: context.primaryText,
-        elevation: 0,
+      appBar: liquidAppBar(
+        context,
         title: Text(senior.name),
         actions: [
           PopupMenuButton<String>(
@@ -242,8 +240,7 @@ class _SeniorProfileScreenState extends State<SeniorProfileScreen> {
           ),
         ],
       ),
-      body: ThreeDAmbientBackdrop(
-        child: SafeArea(
+      body: SafeArea(
           child: Column(
             children: [
               Expanded(
@@ -526,7 +523,6 @@ class _SeniorProfileScreenState extends State<SeniorProfileScreen> {
             ],
           ),
         ),
-      ),
     );
   }
 

@@ -28,6 +28,8 @@ class CampusPulseSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final scaleExtra = (MediaQuery.textScalerOf(context).scale(1.0) - 1.0)
+        .clamp(0.0, 0.8);
     final disableAnimations =
         MediaQuery.disableAnimationsOf(context) ||
         WidgetsBinding.instance.runtimeType.toString().contains(
@@ -82,7 +84,7 @@ class CampusPulseSection extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         SizedBox(
-          height: 82,
+          height: 86 + scaleExtra * 28,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: PlanType.values.length,

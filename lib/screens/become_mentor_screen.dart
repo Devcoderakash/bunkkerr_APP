@@ -261,17 +261,13 @@ class _BecomeMentorScreenState extends State<BecomeMentorScreen> {
         _loadError == null &&
         (status == MentorStatus.none || status == MentorStatus.rejected);
 
-    return Scaffold(
+    return LiquidScaffold(
       extendBodyBehindAppBar: true,
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        foregroundColor: context.primaryText,
-        elevation: 0,
+      appBar: liquidAppBar(
+        context,
         title: const Text(AppStrings.becomeMentorTitle),
       ),
-      body: ThreeDAmbientBackdrop(
-        child: SafeArea(
+      body: SafeArea(
           child: Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
@@ -370,7 +366,6 @@ class _BecomeMentorScreenState extends State<BecomeMentorScreen> {
             ),
           ),
         ),
-      ),
     );
   }
 

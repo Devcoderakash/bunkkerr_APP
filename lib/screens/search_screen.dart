@@ -148,14 +148,12 @@ class _SearchScreenState extends State<SearchScreen> {
     final textTheme = Theme.of(context).textTheme;
     final hasQuery = _controller.text.trim().isNotEmpty || _category == 'seniors';
 
-    return Scaffold(
-      appBar: AppBar(
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text('Find Students'),
-        backgroundColor: context.bgColor,
-        elevation: 0,
       ),
-      body: AuroraBackground(
-        child: SafeArea(
+      body: SafeArea(
           child: ResponsiveCenter(
             maxWidth: 680,
             child: Column(
@@ -415,7 +413,6 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           ),
         ),
-      ),
     );
   }
 }

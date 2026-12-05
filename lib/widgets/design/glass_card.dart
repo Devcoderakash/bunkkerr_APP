@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 
-/// Translucent glass surface with opt-in [BackdropFilter] blur ([enableBlur] defaults false for list smoothness).
+/// Translucent Liquid Glass surface with multi-stop specular highlight rim, top catchlight sheen,
+/// and opt-in [BackdropFilter] blur ([enableBlur] defaults false for smooth scrolling lists).
 class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
@@ -12,7 +13,7 @@ class GlassCard extends StatelessWidget {
     this.padding,
     this.borderRadius,
     this.enableBlur = false,
-    this.blurSigma = 18.0,
+    this.blurSigma = 22.0,
     this.tintColor,
     this.tintOpacity,
     this.gradient,
@@ -41,7 +42,7 @@ class GlassCard extends StatelessWidget {
     final radius = borderRadius ?? BorderRadius.circular(AppTheme.radiusBento);
     final baseTint =
         tintColor ?? (dark ? AppColors.darkSurface : AppColors.surface);
-    final opacity = tintOpacity ?? (dark ? 0.78 : 0.86);
+    final opacity = tintOpacity ?? (dark ? 0.68 : 0.76);
 
     final resolvedGradient =
         gradient ??
@@ -49,37 +50,61 @@ class GlassCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            baseTint.withValues(alpha: opacity),
-            baseTint.withValues(alpha: (opacity - 0.16).clamp(0.46, 0.94)),
+            baseTint.withValues(alpha: (opacity + 0.08).clamp(0.42, 0.94)),
+            baseTint.withValues(alpha: (opacity - 0.14).clamp(0.36, 0.88)),
           ],
         );
 
     final resolvedBorder =
         borderColor ??
         (dark
-            ? Colors.white.withValues(alpha: 0.16)
-            : Colors.white.withValues(alpha: 0.82));
-    final content = Container(
-      padding: padding,
+            ? Colors.white.withValues(alpha: 0.20)
+            : Colors.white.withValues(alpha: 0.92));
+
+    final specularHeader = Container(
+      height: 1.5,
+      margin: const EdgeInsets.symmetric(horizontal: 14),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Colors.white.withValues(alpha: 0.0),
+            Colors.white.withValues(alpha: dark ? 0.34 : 0.95),
+            Colors.white.withValues(alpha: 0.0),
+          ],
+        ),
+      ),
+    );
+
+    final content = Stack(
+      children: [
+        Padding(
+          padding: padding ?? EdgeInsets.zero,
+          child: child,
+        ),
+        Positioned(top: 0, left: 0, right: 0, child: IgnorePointer(child: specularHeader)),
+      ],
+    );
+
+    final decoratedContent = DecoratedBox(
       decoration: BoxDecoration(
         gradient: resolvedGradient,
         borderRadius: radius,
         border: Border.all(
           color: resolvedBorder,
-          width: borderWidth == 1.0 ? 1.25 : borderWidth,
+          width: borderWidth == 1.0 ? 1.3 : borderWidth,
         ),
       ),
-      child: child,
+      child: content,
     );
 
     final interactiveContent = onTap == null
-        ? content
+        ? decoratedContent
         : Material(
             color: Colors.transparent,
             child: InkWell(
               borderRadius: radius as BorderRadius?,
               onTap: onTap,
-              child: content,
+              child: decoratedContent,
             ),
           );
 
@@ -87,7 +112,17 @@ class GlassCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: radius,
-          boxShadow: boxShadow ?? context.adaptiveShadow,
+          boxShadow: boxShadow ??
+              [
+                ...context.adaptiveShadow,
+                BoxShadow(
+                  color: (dark ? AppColors.accentPurple : Colors.white)
+                      .withValues(alpha: dark ? 0.12 : 0.55),
+                  blurRadius: 1,
+                  spreadRadius: 0.5,
+                  offset: const Offset(0, -0.5),
+                ),
+              ],
         ),
         child: enableBlur
             ? ClipRRect(

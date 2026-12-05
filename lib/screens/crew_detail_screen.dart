@@ -106,6 +106,22 @@ class _CrewDetailScreenState extends State<CrewDetailScreen> {
     }
   }
 
+  Future<void> _removeMember(String userId, String name) async {
+    try {
+      await _communityService.removeCrewMember(widget.crewId, userId);
+      if (!mounted) return;
+      showAppSnackBar(context, 'Removed $name from crew.');
+      await _load(showSpinner: false);
+    } catch (e) {
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        SupabaseErrorMapper.friendlyMessage(e),
+        isError: true,
+      );
+    }
+  }
+
   Future<void> _openInviteSheet() async {
     final searchCtrl = TextEditingController();
     List<SocialUserSummary> results = const [];
@@ -202,10 +218,9 @@ class _CrewDetailScreenState extends State<CrewDetailScreen> {
         ) ??
         false;
 
-    return Scaffold(
-      backgroundColor: context.chatCanvasColor,
-      appBar: AppBar(
-        backgroundColor: context.surfaceColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: Text(detail?.name ?? 'Crew'),
         actions: [
           if (detail != null)
@@ -252,11 +267,7 @@ class _CrewDetailScreenState extends State<CrewDetailScreen> {
                                     ),
                                     onDeleted: amOwner &&
                                             m.userId != widget.currentUser.id
-                                        ? () => _communityService
-                                            .removeCrewMember(
-                                              widget.crewId,
-                                              m.userId,
-                                            )
+                                        ? () => _removeMember(m.userId, m.name)
                                         : null,
                                   ),
                               ],

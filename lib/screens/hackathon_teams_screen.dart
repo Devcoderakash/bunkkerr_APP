@@ -229,10 +229,9 @@ class _HackathonTeamsScreenState extends State<HackathonTeamsScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: context.bgColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text('Hackathon Team Finder'),
         actions: [
           IconButton(

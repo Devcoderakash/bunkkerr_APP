@@ -1,9 +1,11 @@
 import 'dart:math' as math;
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/glass_container.dart';
 import 'login_screen.dart';
 
 class _OnboardingSlideData {
@@ -157,42 +159,54 @@ class _WelcomeOnboardingScreenState extends State<WelcomeOnboardingScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.22),
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.28),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              color: active.isFinal
-                                  ? AppColors.accentLime
-                                  : Colors.white,
-                              shape: BoxShape.circle,
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(999),
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 11,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withValues(alpha: 0.28),
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.34),
                             ),
                           ),
-                          const SizedBox(width: 6),
-                          Text(
-                            'bunkkerrs',
-                            style: Theme.of(context).textTheme.labelMedium
-                                ?.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 0.4,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const BrandLogoBadge(
+                                size: 22,
+                                borderRadius: 7,
+                                glowOpacity: 0.18,
+                              ),
+                              const SizedBox(width: 7),
+                              Text(
+                                'bunkkerrs',
+                                style: Theme.of(context).textTheme.labelMedium
+                                    ?.copyWith(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.3,
+                                    ),
+                              ),
+                              if (active.isFinal) ...[
+                                const SizedBox(width: 6),
+                                Container(
+                                  width: 6,
+                                  height: 6,
+                                  decoration: const BoxDecoration(
+                                    color: AppColors.accentLime,
+                                    shape: BoxShape.circle,
+                                  ),
                                 ),
+                              ],
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
                     TextButton(
@@ -356,7 +370,7 @@ class _OnboardingSlideView extends StatelessWidget {
               ),
             ),
 
-            // Sweeping convex 3D white arch rising from below
+            // Sweeping convex Liquid Glass arch rising from below
             Positioned(
               top: archTop,
               left: 0,
@@ -366,14 +380,19 @@ class _OnboardingSlideView extends StatelessWidget {
                 painter: const ConvexArchShadowPainter(),
                 child: ClipPath(
                   clipper: const ConvexArchClipper(),
-                  child: Container(
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [Color(0xFFFFFFFF), Color(0xFFF6F2FF)],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.white.withValues(alpha: 0.90),
+                            const Color(0xFFF6F2FF).withValues(alpha: 0.94),
+                          ],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                        ),
                       ),
-                    ),
                     child: SafeArea(
                       top: false,
                       child: Padding(
@@ -512,6 +531,7 @@ class _OnboardingSlideView extends StatelessWidget {
                     ),
                   ),
                 ),
+                ),
               ),
             ),
 
@@ -534,7 +554,7 @@ class _OnboardingSlideView extends StatelessWidget {
   }
 }
 
-/// Tactile glossy 3D squircle badge inspired by sleek obsidian + Bunkkerrs neon rim.
+/// Tactile Liquid Glass squircle badge showcasing the Bunkkerrs prism emblem.
 class Splash3DBrandBadge extends StatelessWidget {
   const Splash3DBrandBadge({
     super.key,
@@ -547,60 +567,79 @@ class Splash3DBrandBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(size * 0.30);
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.30),
-        gradient: const LinearGradient(
-          colors: [Color(0xFF28204B), Color(0xFF14112B), Color(0xFF0A0817)],
+        borderRadius: radius,
+        gradient: LinearGradient(
+          colors: [
+            const Color(0xFF28204B).withValues(alpha: 0.90),
+            const Color(0xFF14112B).withValues(alpha: 0.96),
+            const Color(0xFF0A0817),
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.45),
-          width: 1.8,
+          color: Colors.white.withValues(alpha: 0.65),
+          width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: glowColor.withValues(alpha: 0.36),
-            blurRadius: 24,
+            color: glowColor.withValues(alpha: 0.44),
+            blurRadius: 26,
             offset: const Offset(0, 12),
           ),
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.22),
+            color: Colors.black.withValues(alpha: 0.24),
             blurRadius: 12,
             offset: const Offset(0, 6),
           ),
         ],
       ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Positioned(
-            top: 4,
-            left: 8,
-            right: 8,
-            child: Container(
-              height: size * 0.18,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(size * 0.2),
-                gradient: LinearGradient(
-                  colors: [
-                    Colors.white.withValues(alpha: 0.26),
-                    Colors.white.withValues(alpha: 0.0),
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(size * 0.28),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(
+                'assets/images/app_logo.png',
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => Center(
+                  child: CustomPaint(
+                    size: Size.square(size * 0.48),
+                    painter: const FourPointStarPainter(),
+                  ),
                 ),
               ),
-            ),
+              Positioned(
+                top: 0,
+                left: 6,
+                right: 6,
+                child: IgnorePointer(
+                  child: Container(
+                    height: size * 0.22,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(size * 0.2),
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.white.withValues(alpha: 0.30),
+                          Colors.white.withValues(alpha: 0.0),
+                        ],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          CustomPaint(
-            size: Size.square(size * 0.48),
-            painter: const _FourPointStarPainter(),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -738,8 +777,13 @@ class ConvexArchShadowPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-class _FourPointStarPainter extends CustomPainter {
-  const _FourPointStarPainter();
+/// Luminous 4-point violet-white Liquid Glass spark emblem.
+class FourPointStarPainter extends CustomPainter {
+  const FourPointStarPainter({
+    this.colors = const [Color(0xFFFFFFFF), Color(0xFFE9E2FF)],
+  });
+
+  final List<Color> colors;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -757,8 +801,8 @@ class _FourPointStarPainter extends CustomPainter {
       ..close();
 
     final paint = Paint()
-      ..shader = const LinearGradient(
-        colors: [Color(0xFFFFFFFF), Color(0xFFE9E2FF)],
+      ..shader = LinearGradient(
+        colors: colors,
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));

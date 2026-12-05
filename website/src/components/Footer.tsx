@@ -21,13 +21,13 @@ const INFO_CONTENT: Record<
     body: [
       'Bunkkerrs is built for verified college community connection. Harassment, fake IDs, impersonation, or spam is prohibited and may result in content hiding or account removal.',
       'Ask a Senior guidance and campus events are provided by community members and organizers; Girls-only event and matching visibility controls apply based on profile gender selection.',
-      'Bunkkerrs for Android is coming soon and public APK downloads are not open yet.',
+      'Bunkkerrs for Android distributes the verified release APK directly from our official website.',
     ],
   },
   contact: {
     title: 'Contact Us',
     body: [
-      'Have feedback before the Android launch or questions about campus safety controls? Stay tuned for our launch updates, and once installed you can use the in-app Report option on any student profile or chat screen.',
+      'Questions about Bunkkerrs Android install, student verification, or campus safety controls? Download Bunkkerrs directly from this page, or open any student profile, group plan, or chat screen in the app to use the built-in Report & Safety Hub options.',
     ],
   },
 };
@@ -118,9 +118,13 @@ export function Footer() {
               © {new Date().getFullYear()} Bunkkerrs • Made for the college
               community
             </p>
-            <span className="rounded-full bg-[#FFE58F] px-3.5 py-1 text-[11px] font-extrabold tracking-wide text-[#24143F]">
+            <a
+              href={LAUNCH_STATUS.apkDownloadUrl}
+              download={LAUNCH_STATUS.apkFileName}
+              className="rounded-full bg-[#FFE58F] px-3.5 py-1 text-[11px] font-extrabold tracking-wide text-[#24143F] transition hover:bg-white"
+            >
               {LAUNCH_STATUS.ctaLabel}
-            </span>
+            </a>
           </div>
         </div>
       </footer>

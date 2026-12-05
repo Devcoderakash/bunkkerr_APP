@@ -1,4 +1,4 @@
-import { Bell, Smartphone, Sparkles, X } from 'lucide-react';
+import { Download, Sparkles, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { LAUNCH_STATUS } from '../data/bunkkerrsData';
 
@@ -40,14 +40,18 @@ export function ComingSoonModal({ open, onClose }: ComingSoonModalProps) {
           <X className="h-4 w-4" />
         </button>
 
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#F1EDFF] text-[#6842F5]">
-          <Smartphone className="h-7 w-7" aria-hidden="true" />
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] border border-white/80 bg-[#0D0820] p-1.5 shadow-lg shadow-[#6842F5]/25">
+          <img
+            src="/images/app_logo.png"
+            alt="Bunkkerrs app logo"
+            className="h-full w-full rounded-[14px] object-cover"
+          />
         </div>
 
         <div className="mt-4 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-semibold text-[#B45309]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEE9FF] px-3 py-1 text-xs font-semibold text-[#6842F5]">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Android Launch Preview
+            Official Android APK • Live Now
           </span>
 
           <h3
@@ -63,14 +67,15 @@ export function ComingSoonModal({ open, onClose }: ComingSoonModalProps) {
         </div>
 
         <div className="mt-6 flex flex-col gap-2.5">
-          <button
-            type="button"
+          <a
+            href={LAUNCH_STATUS.apkDownloadUrl}
+            download={LAUNCH_STATUS.apkFileName}
             onClick={onClose}
             className="app-glow-button inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[24px] px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-95"
           >
-            <Bell className="h-4 w-4" aria-hidden="true" />
-            Got it
-          </button>
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download Bunkkerrs.apk ({LAUNCH_STATUS.apkSizeShort})
+          </a>
         </div>
       </div>
     </div>

@@ -65,39 +65,40 @@ export function AboutSection() {
             </h2>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#6B6687] sm:text-lg">
-              College happens in the gaps—between lectures, outside the library,
-              or over an unplanned iced coffee at the canteen. Bunkkerrs turns
-              those free hours into trusted campus connections through ID-verified
-              profiles, daily vibes, Open Jams, Ask a Senior Q&amp;A, and live
-              student chats.
+              College happens in the gaps — between lectures, outside the library,
+              or over an unplanned iced coffee at the canteen. Wrapped in a tactile
+              Liquid Glass interface and atmospheric twilight campus design,
+              Bunkkerrs turns free hours into trusted plans, Crews of 3–6,
+              Daily Drops, live events, and Safe Walk protected meetups.
             </p>
 
             <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[#D9D0FF] pt-7 sm:grid-cols-3">
               <div>
                 <p className="font-[Poppins] text-sm font-bold text-[#24143F]">
-                  Any Email + ID Verified
+                  Liquid Glass + Primary OTP
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B6687]">
-                  Sign up with Gmail or college mail, then verify once with your
-                  student ID card.
+                  Fast email signup, clean 6-digit inbox OTP, once-verified student
+                  ID (30-day auto-purge), and crisp Liquid Glass surfaces.
                 </p>
               </div>
               <div>
                 <p className="font-[Poppins] text-sm font-bold text-[#24143F]">
-                  Vibes, Jams &amp; Seniors
+                  Crews, Daily Drop &amp; Aura
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B6687]">
-                  Explore live jams, fests, hackathons, and Ask a Senior guidance
-                  within your college.
+                  Form 3–6 person Crews, reply anonymously on Daily Drop, earn
+                  timezone-synced streaks with Monthly Recovery Passes, and join
+                  live events.
                 </p>
               </div>
               <div>
                 <p className="font-[Poppins] text-sm font-bold text-[#24143F]">
-                  Privacy &amp; Safety First
+                  Safe Walk, SOS &amp; Alerts
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B6687]">
-                  30-day ID photo purge, Follow Approval for Female students,
-                  Girls-only spaces, and Block &amp; Report.
+                  Live buddy ETA tracking, SOS alerts, Follow Approval, Girls-only
+                  spaces, Invite links, and Snapchat-style pop-up chimes.
                 </p>
               </div>
             </div>

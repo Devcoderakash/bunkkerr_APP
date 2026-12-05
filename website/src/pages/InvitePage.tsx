@@ -1,6 +1,7 @@
-import { ArrowLeft, ArrowUpRight, ShieldCheck, Sparkles, Users } from 'lucide-react';
+import { ArrowLeft, Download, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
+import { LAUNCH_STATUS } from '../data/bunkkerrsData';
 
 interface InvitePageProps {
   onComingSoonClick: () => void;
@@ -27,10 +28,17 @@ export function InvitePage({ onComingSoonClick }: InvitePageProps) {
           </a>
         </div>
 
-        <section className="glass-surface relative overflow-hidden rounded-[2rem] border border-[#D9D0FF] p-7 shadow-xl sm:p-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#EEE9FF] px-3.5 py-1 text-xs font-bold text-[#6842F5]">
-            <Sparkles className="h-3.5 w-3.5" />
-            Your campus. Your people. Your plans.
+        <section className="liquid-prism-card relative overflow-hidden rounded-[2rem] border border-[#D9D0FF] p-7 shadow-xl sm:p-10">
+          <div className="flex flex-wrap items-center gap-3">
+            <img
+              src="/images/app_logo.png"
+              alt="Bunkkerrs logo"
+              className="h-11 w-11 rounded-[14px] object-cover ring-1 ring-white/80 shadow-md shadow-[#6842F5]/20"
+            />
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#EEE9FF] px-3.5 py-1 text-xs font-bold text-[#6842F5]">
+              <Sparkles className="h-3.5 w-3.5" />
+              Your campus. Your people. Your plans.
+            </div>
           </div>
 
           <h1 className="mt-4 font-['Poppins'] text-3xl font-extrabold tracking-tight text-[#24143F] sm:text-4xl">
@@ -47,11 +55,12 @@ export function InvitePage({ onComingSoonClick }: InvitePageProps) {
 
           <div className="mt-7 flex flex-wrap gap-3">
             <a
-              href="/#download"
+              href={LAUNCH_STATUS.apkDownloadUrl}
+              download={LAUNCH_STATUS.apkFileName}
               className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl bg-[#24143F] px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#38215f]"
             >
-              Get Bunkkerrs App
-              <ArrowUpRight className="h-4 w-4" />
+              <Download className="h-4 w-4" />
+              Download Bunkkerrs APK ({LAUNCH_STATUS.apkSizeShort})
             </a>
             <a
               href="/"

@@ -35,7 +35,9 @@ class PillChip extends StatelessWidget {
         ? (context.isDark ? AppColors.ink : AppColors.onInk)
         : context.onInkFg;
 
-    final bgColor = isSelected ? selectedBg : context.surfaceColor;
+    final bgColor = isSelected
+        ? selectedBg
+        : context.surfaceColor.withValues(alpha: context.isDark ? 0.62 : 0.72);
     final fgColor = isSelected ? selectedFg : context.primaryText;
 
     return Semantics(
@@ -60,14 +62,36 @@ class PillChip extends StatelessWidget {
               curve: Curves.easeOutCubic,
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
               decoration: BoxDecoration(
-                color: bgColor,
+                gradient: isSelected
+                    ? LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Color.lerp(selectedBg, Colors.white, 0.14) ??
+                              selectedBg,
+                          selectedBg,
+                        ],
+                      )
+                    : null,
+                color: isSelected ? null : bgColor,
                 borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                 border: Border.all(
-                  color: isSelected ? Colors.transparent : context.borderColor,
+                  color: isSelected
+                      ? Colors.white.withValues(alpha: 0.34)
+                      : Colors.white.withValues(alpha: context.isDark ? 0.16 : 0.85),
+                  width: 1.2,
                 ),
                 boxShadow: isSelected
                     ? context.softTintedShadow(selectedBg)
-                    : null,
+                    : [
+                        BoxShadow(
+                          color: Colors.black.withValues(
+                            alpha: context.isDark ? 0.20 : 0.04,
+                          ),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,

@@ -168,10 +168,9 @@ class _CreatePlanScreenState extends State<CreatePlanScreen> {
       if (_isEligibleFemale) PlanAudience.girlsOnly,
     ];
 
-    return Scaffold(
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: context.bgColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text('Create meetup plan'),
       ),
       body: SafeArea(

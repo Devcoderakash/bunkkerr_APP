@@ -188,10 +188,9 @@ class _PlanDetailScreenState extends State<PlanDetailScreen> {
         .toList();
     final myStatus = _myEntry?.status ?? _plan.myJoinStatus;
 
-    return Scaffold(
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: context.bgColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: Text(_plan.category.label),
         actions: [
           if (_isHost && !_plan.status.isClosed)

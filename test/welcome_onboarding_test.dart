@@ -19,7 +19,14 @@ void main() {
           home: const SplashScreen(),
         ),
       );
-      await tester.pump(const Duration(milliseconds: 2200));
+      await tester.pump(const Duration(milliseconds: 650));
+
+      expect(find.byType(SplashScreen), findsOneWidget);
+      expect(find.text('CAMPUS SOCIAL OS'), findsOneWidget);
+      expect(find.text('bunkkerrs'), findsOneWidget);
+      expect(find.text('Skip class. Not the people.'), findsOneWidget);
+
+      await tester.pump(const Duration(milliseconds: 1600));
       await tester.pumpAndSettle();
 
       expect(find.byType(WelcomeOnboardingScreen), findsOneWidget);

@@ -242,10 +242,9 @@ class _PlanChatScreenState extends State<PlanChatScreen> {
     final textTheme = Theme.of(context).textTheme;
     final closed = widget.plan.status.isClosed;
 
-    return Scaffold(
-      backgroundColor: context.chatCanvasColor,
-      appBar: AppBar(
-        backgroundColor: context.surfaceColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

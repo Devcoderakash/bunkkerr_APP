@@ -147,6 +147,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       showAppSnackBar(context, AppStrings.photoPickerError, isError: true);
     } on PostgrestException catch (error) {
       if (!mounted) return;
+      setState(() => _isUploadingPhoto = false);
       showAppSnackBar(
         context,
         SupabaseErrorMapper.friendlyMessage(
@@ -301,6 +302,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       );
     } on PostgrestException catch (error) {
       if (!mounted) return;
+      setState(() => _isUploadingPhoto = false);
       showAppSnackBar(
         context,
         SupabaseErrorMapper.friendlyMessage(
@@ -329,11 +331,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final textTheme = Theme.of(context).textTheme;
     final maxInterests = _profileService.maxInterests;
 
-    return Scaffold(
-      appBar: AppBar(
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text(AppStrings.editProfileRowTitle),
-        backgroundColor: context.bgColor,
-        elevation: 0,
       ),
       body: SafeArea(
         child: SingleChildScrollView(

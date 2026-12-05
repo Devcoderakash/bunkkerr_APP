@@ -5,7 +5,6 @@ import '../services/engagement_service.dart';
 import '../services/local_alert_bridge.dart';
 import '../services/safety_service.dart';
 import '../services/supabase_error_mapper.dart';
-import '../theme/app_theme.dart';
 import '../widgets/app_snackbar.dart';
 import '../widgets/design/design_system.dart';
 import '../widgets/responsive_center.dart';
@@ -76,10 +75,9 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: context.bgColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text('Notifications & Preferences'),
       ),
       body: SafeArea(

@@ -317,24 +317,24 @@ class FloatingNavDock extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: 460),
       child: GlassCard(
         enableBlur: true,
-        blurSigma: 24,
+        blurSigma: 28,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: dark
               ? [
-                  const Color(0xFF1B1730).withValues(alpha: 0.84),
-                  const Color(0xFF131024).withValues(alpha: 0.76),
+                  const Color(0xFF1E1938).withValues(alpha: 0.72),
+                  const Color(0xFF110E22).withValues(alpha: 0.64),
                 ]
               : [
-                  const Color(0xFF1B1638).withValues(alpha: 0.82),
-                  const Color(0xFF120F28).withValues(alpha: 0.74),
+                  const Color(0xFF1F1942).withValues(alpha: 0.74),
+                  const Color(0xFF120F2B).withValues(alpha: 0.66),
                 ],
         ),
         borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-        borderColor: Colors.white.withValues(alpha: dark ? 0.18 : 0.26),
-        borderWidth: 1.25,
+        borderColor: Colors.white.withValues(alpha: dark ? 0.24 : 0.34),
+        borderWidth: 1.35,
         boxShadow: dark
             ? [
                 BoxShadow(

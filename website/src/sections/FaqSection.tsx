@@ -19,8 +19,8 @@ export function FaqSection() {
               <span className="text-[#6842F5]">Quick answers.</span>
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#6B6687] sm:text-base">
-              Everything you need to know about Bunkkerrs, student safety, and
-              the upcoming Android release.
+              Everything you need to know about Bunkkerrs, student safety,
+              direct Android APK install, and upcoming iOS support.
             </p>
           </div>
 

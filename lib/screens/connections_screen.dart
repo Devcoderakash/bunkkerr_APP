@@ -232,17 +232,13 @@ class _ConnectionsScreenState extends State<ConnectionsScreen> {
     final incomingCount = _countFor(_ConnectionFilter.incoming);
     final sentCount = _countFor(_ConnectionFilter.sent);
 
-    return Scaffold(
+    return LiquidScaffold(
       extendBodyBehindAppBar: true,
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        foregroundColor: context.primaryText,
-        elevation: 0,
+      appBar: liquidAppBar(
+        context,
         title: const Text(AppStrings.connectionsTitle),
       ),
-      body: ThreeDAmbientBackdrop(
-        child: SafeArea(
+      body: SafeArea(
           child: ResponsiveCenter(
             maxWidth: 720,
             child: Column(
@@ -425,7 +421,6 @@ class _ConnectionsScreenState extends State<ConnectionsScreen> {
             ),
           ),
         ),
-      ),
     );
   }
 

@@ -1,0 +1,13 @@
+# Preserve Flutter engine, Kotlin notification bridge & JSON reflection classes during R8 shrink.
+-keep class io.flutter.app.** { *; }
+-keep class io.flutter.plugin.** { *; }
+-keep class io.flutter.util.** { *; }
+-keep class io.flutter.view.** { *; }
+-keep class io.flutter.embedding.** { *; }
+-keep class com.example.bunkkerrs.** { *; }
+-keep class com.bunkkerrs.app.** { *; }
+-dontwarn java.lang.invoke.StringConcatFactory
+-dontwarn org.bouncycastle.**
+-dontwarn org.conscrypt.**
+-dontwarn org.openjsse.**
+-dontwarn com.google.android.play.core.**

@@ -1,12 +1,12 @@
-import { Menu, Smartphone, X } from 'lucide-react';
+import { Download, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { LAUNCH_STATUS, NAV_LINKS } from '../data/bunkkerrsData';
 
 interface NavbarProps {
-  onComingSoonClick: () => void;
+  onComingSoonClick?: () => void;
 }
 
-export function Navbar({ onComingSoonClick }: NavbarProps) {
+export function Navbar(_props: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState('home');
 
@@ -53,9 +53,9 @@ export function Navbar({ onComingSoonClick }: NavbarProps) {
             <img
               src="/images/app_logo.png"
               alt="Bunkkerrs logo"
-              className="h-9 w-9 rounded-[11px] object-cover"
+              className="h-9 w-9 rounded-[11px] object-cover ring-1 ring-white/80 shadow-md shadow-[#6842F5]/25"
             />
-            <span className="font-[Poppins] text-lg font-extrabold tracking-tight text-[#24143F] sm:text-xl">
+            <span className="font-[Space_Grotesk,Poppins] text-lg font-extrabold tracking-tight text-[#24143F] sm:text-xl">
               bunkkerrs
             </span>
           </a>
@@ -84,14 +84,14 @@ export function Navbar({ onComingSoonClick }: NavbarProps) {
 
           <div className="flex items-center gap-2">
             <div className="hidden md:block">
-              <button
-                type="button"
-                onClick={onComingSoonClick}
+              <a
+                href={LAUNCH_STATUS.apkDownloadUrl}
+                download={LAUNCH_STATUS.apkFileName}
                 className="app-glow-button inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6842F5]"
               >
-                <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{LAUNCH_STATUS.navCtaLabel}</span>
-              </button>
+              </a>
             </div>
 
             <button
@@ -107,7 +107,7 @@ export function Navbar({ onComingSoonClick }: NavbarProps) {
         </div>
 
         {mobileOpen && (
-          <div className="app-nav-shadow mt-2 rounded-[28px] bg-white p-4 lg:hidden">
+          <div className="liquid-prism-card mt-2 rounded-[28px] p-4 lg:hidden">
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => {
                 const isActive = activeId === item.id;
@@ -126,17 +126,15 @@ export function Navbar({ onComingSoonClick }: NavbarProps) {
                   </a>
                 );
               })}
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onComingSoonClick();
-                }}
+              <a
+                href={LAUNCH_STATUS.apkDownloadUrl}
+                download={LAUNCH_STATUS.apkFileName}
+                onClick={() => setMobileOpen(false)}
                 className="app-glow-button mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white md:hidden"
               >
-                <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{LAUNCH_STATUS.navCtaLabel}</span>
-              </button>
+              </a>
             </nav>
           </div>
         )}

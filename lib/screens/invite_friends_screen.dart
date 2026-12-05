@@ -89,10 +89,9 @@ class InviteFriendsScreen extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final handle = currentUser.handle?.trim();
 
-    return Scaffold(
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: context.bgColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text('Invite Friends'),
       ),
       body: SafeArea(

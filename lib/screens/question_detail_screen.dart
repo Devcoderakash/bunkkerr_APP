@@ -355,12 +355,10 @@ class _QuestionDetailScreenState extends State<QuestionDetailScreen> {
     final textTheme = Theme.of(context).textTheme;
     final topicColors = _question.topic.gradientColors;
 
-    return Scaffold(
-      backgroundColor: context.bgColor,
+    return LiquidScaffold(
       extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
+      appBar: liquidAppBar(
+        context,
         title: const Text(AppStrings.qaTab),
         actions: [
           IconButton(
@@ -371,8 +369,7 @@ class _QuestionDetailScreenState extends State<QuestionDetailScreen> {
           ),
         ],
       ),
-      body: ThreeDAmbientBackdrop(
-        child: SafeArea(
+      body: SafeArea(
           child: ResponsiveCenter(
             maxWidth: 720,
             child: RefreshIndicator(
@@ -700,7 +697,6 @@ class _QuestionDetailScreenState extends State<QuestionDetailScreen> {
             ),
           ),
         ),
-      ),
     );
   }
 }

@@ -1,15 +1,16 @@
 const ITEMS = [
-  'BUNK',
-  'STUDY',
-  'CANTEEN',
-  'CHILL',
-  'LIBRARY',
+  'LIQUID GLASS UI',
+  'CREWS (3–6)',
+  'DAILY DROP',
+  'AURA & STREAKS',
+  'CIRCLE CHECK-IN',
   'ASK A SENIOR',
   'OPEN JAMS',
-  'VERIFIED IDS',
-  '@HANDLES',
-  'COLLEGE EVENTS',
-  'REAL-TIME CHATS',
+  'LIVE EVENTS',
+  'SAFE WALK & SOS',
+  'HEADS-UP CHIME',
+  'VERIFIED @HANDLES',
+  'INVITE FRIENDS',
 ];
 
 export function VibeTickerBand() {

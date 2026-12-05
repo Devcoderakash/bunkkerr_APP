@@ -151,16 +151,13 @@ class _MentorInboxScreenState extends State<MentorInboxScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
-      backgroundColor: context.bgColor,
+    return LiquidScaffold(
       extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
+      appBar: liquidAppBar(
+        context,
         title: const Text(AppStrings.mentorInboxTitle),
       ),
-      body: ThreeDAmbientBackdrop(
-        child: SafeArea(
+      body: SafeArea(
           child: ResponsiveCenter(
             maxWidth: 680,
             child: _isCheckingMentor
@@ -325,7 +322,6 @@ class _MentorInboxScreenState extends State<MentorInboxScreen> {
                   ),
           ),
         ),
-      ),
     );
   }
 }

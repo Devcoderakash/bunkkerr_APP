@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/app_user.dart';
 import '../services/community_service.dart';
 import '../services/supabase_error_mapper.dart';
-import '../theme/app_theme.dart';
 import '../widgets/app_snackbar.dart';
 import '../widgets/design/design_system.dart';
 import '../widgets/responsive_center.dart';
@@ -126,10 +125,9 @@ class _SubmitEventScreenState extends State<SubmitEventScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      backgroundColor: context.bgColor,
-      appBar: AppBar(
-        backgroundColor: context.bgColor,
+    return LiquidScaffold(
+      appBar: liquidAppBar(
+        context,
         title: const Text('Submit an event'),
       ),
       body: SafeArea(

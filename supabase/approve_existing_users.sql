@@ -1,0 +1,52 @@
+-- ============================================================================
+-- Bunkkerrs Phase 1: Grandfather Existing Test Users Example
+-- ============================================================================
+-- Run this ONLY if you want to keep your existing test accounts unlocked after
+-- running phase1_verification_social.sql (otherwise existing accounts start
+-- with verification_status = 'unverified' until approved).
+--
+-- Step 1: Ensure your college domain(s) exist in public.college_domains
+-- ----------------------------------------------------------------------------
+-- insert into public.college_domains (domain, college_name, is_active) values
+--   ('iiitm.ac.in', 'ABV-IIITM Gwalior', true)
+-- on conflict (domain) do update
+--   set college_name = excluded.college_name,
+--       is_active = excluded.is_active;
+--
+-- Step 2 (Option A): Mark ALL current users created before Phase 1 as verified
+-- ----------------------------------------------------------------------------
+-- update public.profiles
+-- set verification_status = 'approved',
+--     is_verified = true,
+--     verified_at = coalesce(verified_at, now()),
+--     rejection_reason = null,
+--     college_normalized = coalesce(
+--       nullif(trim(college_normalized), ''),
+--       regexp_replace(lower(trim(college)), '\s+', ' ', 'g')
+--     ),
+--     require_follow_approval = coalesce(
+--       require_follow_approval,
+--       (lower(trim(coalesce(gender, ''))) = 'female')
+--     )
+-- where verification_status = 'unverified';
+--
+-- Step 2 (Option B): Mark specific test users verified by email
+-- ----------------------------------------------------------------------------
+-- update public.profiles
+-- set verification_status = 'approved',
+--     is_verified = true,
+--     verified_at = coalesce(verified_at, now()),
+--     rejection_reason = null,
+--     college_normalized = coalesce(
+--       nullif(trim(college_normalized), ''),
+--       regexp_replace(lower(trim(college)), '\s+', ' ', 'g')
+--     )
+-- where lower(email) in (
+--   'test1@iiitm.ac.in',
+--   'test2@iiitm.ac.in'
+-- );
+--
+-- Check verification status of existing accounts:
+-- select id, name, email, handle, college_normalized, verification_status, is_verified
+-- from public.profiles
+-- order by created_at desc;

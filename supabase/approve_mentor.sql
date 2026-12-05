@@ -1,0 +1,44 @@
+-- ============================================================================
+-- Bunkkerrs "Ask a Senior" — Admin Mentor Moderation Examples
+-- ============================================================================
+-- Replace '<MENTOR_USER_UUID>' with the applicant's auth.users / profiles UUID.
+-- Run inside the Supabase SQL Editor (uses service/postgres privileges).
+-- ============================================================================
+
+-- 1. List all pending mentor applications:
+-- select
+--   mp.user_id,
+--   p.name,
+--   p.email,
+--   p.college,
+--   p.year,
+--   mp.branch,
+--   mp.topics,
+--   mp.bio,
+--   mp.availability,
+--   mp.created_at
+-- from public.mentor_profiles mp
+-- join public.profiles p on p.id = mp.user_id
+-- where mp.status = 'pending'
+-- order by mp.created_at asc;
+
+-- 2. Approve a mentor application (and mark their profile verified):
+-- update public.mentor_profiles
+-- set status = 'approved',
+--     approved_at = now()
+-- where user_id = '<MENTOR_USER_UUID>'::uuid;
+--
+-- update public.profiles
+-- set is_verified = true
+-- where id = '<MENTOR_USER_UUID>'::uuid;
+
+-- 3. Reject a mentor application:
+-- update public.mentor_profiles
+-- set status = 'rejected',
+--     is_available_now = false
+-- where user_id = '<MENTOR_USER_UUID>'::uuid;
+
+-- 4. Example: add words to public.banned_terms:
+-- insert into public.banned_terms (term)
+-- values ('idiot'), ('stupid'), ('scam')
+-- on conflict (term) do nothing;

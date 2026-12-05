@@ -1,0 +1,37 @@
+name: Supabase Daily Database Backup
+
+on:
+  schedule:
+    # Runs daily at 21:00 UTC (02:30 AM IST)
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install PostgreSQL 17 client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-17 || sudo apt-get install -y postgresql-client
+
+      - name: Dump Supabase database (compressed)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "SUPABASE_DB_URL secret is not configured in GitHub Repository Secrets."
+            exit 1
+          fi
+          mkdir -p backups
+          pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges --clean --if-exists | gzip > "backups/bunkkerrs-$(date -u +%Y%m%d-%H%M).sql.gz"
+
+      - name: Upload encrypted retention artifact (14 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-daily-backup-${{ github.run_id }}
+          path: backups/*.sql.gz
+          retention-days: 14

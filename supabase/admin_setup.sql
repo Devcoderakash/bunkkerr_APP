@@ -1,0 +1,29 @@
+-- ============================================================================
+-- Bunkkerrs Phase 1: Admin Account Setup Example
+-- ============================================================================
+-- Run this in the Supabase SQL Editor AFTER running phase1_verification_social.sql.
+-- Only users present in public.admins can sign into the /admin panel and call
+-- admin_list_verifications / admin_review_verification / photo purge RPCs.
+--
+-- Option A: Promote your existing account by email
+-- ----------------------------------------------------------------------------
+-- insert into public.admins (user_id)
+-- select p.id
+-- from public.profiles p
+-- where lower(p.email) = lower('your.email@yourcollege.ac.in')
+-- on conflict (user_id) do nothing;
+--
+-- Option B: Promote directly by user UUID (from Authentication -> Users)
+-- ----------------------------------------------------------------------------
+-- insert into public.admins (user_id)
+-- values ('00000000-0000-0000-0000-000000000000')
+-- on conflict (user_id) do nothing;
+--
+-- Check current admins:
+-- select a.user_id, p.name, p.email, a.created_at
+-- from public.admins a
+-- join public.profiles p on p.id = a.user_id;
+--
+-- Remove an admin if needed:
+-- delete from public.admins
+-- where user_id = '00000000-0000-0000-0000-000000000000';

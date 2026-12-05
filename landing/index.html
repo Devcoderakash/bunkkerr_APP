@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bunkkerrs — Skip class. Not the people.</title>
+  <meta
+    name="description"
+    content="Find your campus vibe, meet same-plan buddies, discover college fests & hackathons, and get honest guidance from verified seniors — without sharing your phone number."
+  />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-blob blob-peach"></span>
+    <span class="aurora-blob blob-lavender"></span>
+    <span class="aurora-blob blob-sky"></span>
+  </div>
+
+  <header class="nav-wrap">
+    <nav class="nav glass-dock" aria-label="Primary navigation">
+      <a class="brand" href="#top">
+        <span class="brand-badge" aria-hidden="true">✨</span>
+        <span class="brand-name">Bunkkerrs</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          id="themeToggle"
+          class="icon-pill"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Switch light or dark theme"
+        >
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <a class="btn-ink btn-sm" href="#waitlist">Join waitlist</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow">🎓 Made for college campuses</span>
+        <h1 class="display-title">Skip class.<br />Not the people.</h1>
+        <p class="hero-sub">
+          Log your daily campus vibe, match with students nearby doing the same thing, join open study or coffee jams, and ask verified seniors — all in one safe campus space.
+        </p>
+
+        <form id="heroWaitlist" class="waitlist-form" novalidate>
+          <div class="waitlist-row">
+            <label class="sr-only" for="heroEmail">College email address</label>
+            <input
+              id="heroEmail"
+              type="email"
+              placeholder="you@college.edu.in"
+              autocomplete="email"
+              required
+            />
+            <button type="submit" class="btn-ink">Join waitlist →</button>
+          </div>
+          <p class="form-note" id="heroFeedback" role="status" aria-live="polite">
+            Early campus access rolling out soon. Zero spam, promise.
+          </p>
+        </form>
+
+        <div class="store-row" aria-label="App store availability">
+          <button type="button" class="store-pill" data-store="Google Play">
+            <span aria-hidden="true">▶</span>
+            <span>
+              <small>Android App</small>
+              <strong>Play Store · Coming soon</strong>
+            </span>
+          </button>
+          <button type="button" class="store-pill" data-store="App Store">
+            <span aria-hidden="true"></span>
+            <span>
+              <small>iOS App</small>
+              <strong>App Store · Coming soon</strong>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pure-CSS Animated Bento App Preview -->
+      <div class="hero-preview" aria-label="Interactive preview of the Bunkkerrs app">
+        <div class="phone-frame glass-panel">
+          <div class="phone-top">
+            <div class="user-greet">
+              <span class="avatar-ring"><span>😎</span></span>
+              <div>
+                <span class="date-label">FRIDAY · CAMPUS LIVE</span>
+                <strong>Hey, Aarav</strong>
+              </div>
+            </div>
+            <span class="streak-pill">🔥 5d</span>
+          </div>
+
+          <div class="week-strip" role="tablist" aria-label="Preview week strip">
+            <button type="button" class="day-pill" data-vibe="Canteen snacks 🍜"><span>M</span><strong>30</strong></button>
+            <button type="button" class="day-pill" data-vibe="Quiet library 🤫"><span>T</span><strong>1</strong></button>
+            <button type="button" class="day-pill" data-vibe="Coffee chill 😎"><span>W</span><strong>2</strong></button>
+            <button type="button" class="day-pill" data-vibe="Skipping 3rd hour 🏃"><span>T</span><strong>3</strong></button>
+            <button type="button" class="day-pill active" data-vibe="Locking in 📚"><span>F</span><strong>4</strong></button>
+          </div>
+
+          <div class="preview-hero-card">
+            <span class="hero-card-tag">Today's plan · Live</span>
+            <div class="hero-card-row">
+              <span class="blob-badge">📚</span>
+              <div>
+                <h2 id="previewVibeLabel">Locking in</h2>
+                <p>Library 2nd floor till 4 PM</p>
+              </div>
+            </div>
+            <div class="avatar-proof">
+              <span class="mini-avatars" aria-hidden="true">
+                <span>🧑‍💻</span><span>👩‍🎓</span><span>🎧</span>
+              </span>
+              <span>12 students on your vibe</span>
+            </div>
+          </div>
+
+          <div class="preview-bento-grid">
+            <div class="mini-bento candy-peach">
+              <div class="ring-badge"><span>👋</span></div>
+              <strong>Daily quest</strong>
+              <small>Say hi to 1 buddy</small>
+            </div>
+            <div class="mini-bento candy-mint">
+              <div class="mini-head">
+                <span class="blob-sm">⚡</span>
+                <span class="tag-pill">2 spots</span>
+              </div>
+              <strong>DSA jam @ 5 PM</strong>
+              <small>Central cafe table</small>
+            </div>
+          </div>
+
+          <div class="mini-senior candy-sky">
+            <span class="blob-sm">🎓</span>
+            <div>
+              <strong>Ask a senior</strong>
+              <small>Verified 4th yrs &amp; Alumni online</small>
+            </div>
+            <span class="arrow-chip" aria-hidden="true">→</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid -->
+    <section id="features" class="section container">
+      <div class="section-head">
+        <span class="pill-eyebrow">What makes it click</span>
+        <h2>Built like your campus day actually runs.</h2>
+        <p>Five tight spaces crafted for free hours, late fest nights, and honest senior help.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card candy-lavender span-2">
+          <div class="bento-top">
+            <span class="blob-3d">⚡</span>
+            <span class="bento-tag">01 · Daily Mood</span>
+          </div>
+          <h3>Today's vibe</h3>
+          <p>
+            Tap what you're up to — Bunk, Study, Canteen, Chill, or Library — add an optional spot note, and keep your campus streak flame glowing all week.
+          </p>
+          <div class="chip-demo">
+            <span>🏃 Bunk</span>
+            <span class="active">📚 Study</span>
+            <span>🍜 Canteen</span>
+            <span>😎 Chill</span>
+            <span>🤫 Library</span>
+          </div>
+        </article>
+
+        <article class="bento-card candy-mint">
+          <div class="bento-top">
+            <span class="blob-3d">🤝</span>
+            <span class="bento-tag">02 · Same-Plan Radar</span>
+          </div>
+          <h3>Buddies</h3>
+          <p>
+            Find verified students on your campus sharing your vibe right now. Join quick open jams or keep things comfortable with an optional Girls-only filter.
+          </p>
+        </article>
+
+        <article class="bento-card candy-pink">
+          <div class="bento-top">
+            <span class="blob-3d">🎉</span>
+            <span class="bento-tag">03 · What's Happening</span>
+          </div>
+          <h3>Events &amp; hackathons</h3>
+          <p>
+            Browse hackathons, cultural fests, club meetups, and workshops in one feed. Bookmark picks and RSVP in a single tap.
+          </p>
+        </article>
+
+        <article class="bento-card candy-sky">
+          <div class="bento-top">
+            <span class="blob-3d">🎓</span>
+            <span class="bento-tag">04 · Real Guidance</span>
+          </div>
+          <h3>Ask a senior</h3>
+          <p>
+            Ask placement, internship, or exam questions in public Q&amp;A, or send a 1-on-1 mentoring request to verified 3rd/4th year seniors and alumni.
+          </p>
+        </article>
+
+        <article class="bento-card candy-peach">
+          <div class="bento-top">
+            <span class="blob-3d">🛡️</span>
+            <span class="bento-tag">05 · Built-In Guardrails</span>
+          </div>
+          <h3>Safety first</h3>
+          <p>
+            No phone numbers allowed in bios or chats, Girls-only modes where women control visibility, instant one-tap block, and transparent content reporting.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section container">
+      <div class="section-head">
+        <span class="pill-eyebrow">Zero awkwardness</span>
+        <h2>From empty lecture gap to good company in 20 seconds.</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card glass-panel">
+          <span class="step-num">01</span>
+          <h3>Drop your vibe</h3>
+          <p>Pick your plan for the hour ("Quiet library" or "Canteen snacks") right from the Home bento card.</p>
+        </div>
+        <div class="step-card glass-panel">
+          <span class="step-num">02</span>
+          <h3>Match or ask</h3>
+          <p>See buddies with matching plans, join an open study jam, or browse verified seniors in your branch.</p>
+        </div>
+        <div class="step-card glass-panel">
+          <span class="step-num">03</span>
+          <h3>Chat safely</h3>
+          <p>Message directly inside Bunkkerrs once accepted — never handing out your personal phone number.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="section container">
+      <div class="section-head">
+        <span class="pill-eyebrow">Quick answers</span>
+        <h2>Questions students usually ask first.</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item glass-panel">
+          <button class="faq-trigger" type="button" aria-expanded="true">
+            <span>Do I have to share my phone number with anyone?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel open">
+            <p>
+              Never. All messaging, buddy requests, and senior chats happen inside Bunkkerrs. Our safety rules actively block phone numbers inside questions, answers, and mentor bios.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel">
+          <button class="faq-trigger" type="button" aria-expanded="false">
+            <span>How does Girls-only mode work?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>
+              Verified female students see an optional "Girls-only" toggle in Matches, Events, and Ask a Senior Mentors so they can connect exclusively with women on campus whenever they want.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel">
+          <button class="faq-trigger" type="button" aria-expanded="false">
+            <span>Who are the mentors in Ask a Senior?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>
+              Only verified 3rd-year, 4th-year, and Alumni members who apply and get approved appear as mentors and can post official answers in the Q&amp;A forum.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel">
+          <button class="faq-trigger" type="button" aria-expanded="false">
+            <span>When do the Android and iOS apps launch?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>
+              We're opening campus waves college by college soon. Join the waitlist with your college email to get first access on Google Play or TestFlight.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Waitlist Banner -->
+    <section id="waitlist" class="section container">
+      <div class="cta-banner">
+        <div class="cta-content">
+          <span class="eyebrow">🚀 First wave open</span>
+          <h2>Bring Bunkkerrs to your campus first.</h2>
+          <p>Drop your college email below and we'll ping you the minute your campus unlocks.</p>
+          <form id="footerWaitlist" class="waitlist-form" novalidate>
+            <div class="waitlist-row">
+              <label class="sr-only" for="footerEmail">College email</label>
+              <input
+                id="footerEmail"
+                type="email"
+                placeholder="name@campus.edu.in"
+                autocomplete="email"
+                required
+              />
+              <button type="submit" class="btn-lime">Get early access →</button>
+            </div>
+            <p class="form-note light-note" id="footerFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-row">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">✨</span>
+        <span class="brand-name">Bunkkerrs</span>
+      </div>
+      <p class="footer-copy">Made for the college community · Skip class. Not the people.</p>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#faq">Safety &amp; FAQ</a>
+        <a href="#waitlist">Waitlist</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
